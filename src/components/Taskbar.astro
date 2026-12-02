@@ -9,7 +9,7 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
   <div class="start-header">
     <img src={GITHUB_AVATAR} alt="Scryptica" width="34" height="34" class="start-avatar" />
     <div class="start-user">
-      <span class="start-username">scryptica ✝</span>
+      <span class="start-username">scryptica ☆</span>
       <span class="start-sub">scryptica.cc · xp silver</span>
     </div>
   </div>
@@ -19,17 +19,13 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
       <Icon name="mdi:account-outline" size={15} />
       <span>about_me.txt</span>
     </button>
-    <button type="button" class="start-item" data-open-window="win-ascii">
-      <Icon name="mdi:matrix" size={15} />
-      <span>avatar_ascii.exe</span>
+    <button type="button" class="start-item" data-open-window="win-discord">
+      <Icon name="mdi:discord" size={15} />
+      <span>discord.lnk</span>
     </button>
     <button type="button" class="start-item" data-open-window="win-music">
       <Icon name="mdi:disc" size={15} />
       <span>cd_player.exe</span>
-    </button>
-    <button type="button" class="start-item" data-open-window="win-discord">
-      <Icon name="mdi:discord" size={15} />
-      <span>discord.lnk</span>
     </button>
     <button type="button" class="start-item" data-open-window="win-calendar">
       <Icon name="mdi:calendar-blank-outline" size={15} />
@@ -42,7 +38,7 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
 
     <div class="start-divider"></div>
 
-    <button type="button" class="start-item" id="start-reset-layout">
+    <button type="button" class="start-item desktop-only-item" id="start-reset-layout">
       <Icon name="mdi:view-grid-outline" size={15} />
       <span>reset window layout</span>
     </button>
@@ -65,7 +61,7 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
   </div>
 </div>
 
-<!-- Windows XP Silver Taskbar -->
+<!-- Windows XP Silver Taskbar (Desktop) & Touch-First Dock (Mobile) -->
 <footer class="xp-taskbar" id="xp-taskbar" role="contentinfo">
   <button
     type="button"
@@ -76,12 +72,36 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
     aria-controls="start-menu"
   >
     <span class="start-glyph" aria-hidden="true">❖</span>
-    <span>Start</span>
+    <span class="start-label-desktop">Start</span>
+    <span class="start-label-mobile">Menu</span>
   </button>
 
   <div class="taskbar-divider" aria-hidden="true"></div>
 
+  <!-- Desktop: dynamic open window tabs -->
   <div class="taskbar-tasks" id="taskbar-tasks" role="tablist" aria-label="Open windows"></div>
+
+  <!-- Mobile: clean, unclipped touch-friendly quick actions -->
+  <div class="mobile-dock-actions" aria-label="Quick tools">
+    <button
+      type="button"
+      class="mobile-dock-btn"
+      data-open-window="win-terminal"
+      aria-label="Open terminal"
+    >
+      <Icon name="mdi:console-line" size={14} />
+      <span>cmd</span>
+    </button>
+    <button
+      type="button"
+      class="mobile-dock-btn"
+      data-open-window="win-calendar"
+      aria-label="Open calendar"
+    >
+      <Icon name="mdi:calendar-blank-outline" size={14} />
+      <span>cal</span>
+    </button>
+  </div>
 
   <div class="system-tray">
     <button
@@ -95,7 +115,7 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
       <span class="tray-audio-state" id="tray-audio-state">off</span>
     </button>
 
-    <span class="tray-sep" aria-hidden="true">│</span>
+    <span class="tray-sep tray-visitors-sep" aria-hidden="true">│</span>
 
     <span class="tray-chip" title="Total visitors">
       <Icon name="mdi:eye-outline" size={12} />
@@ -137,7 +157,6 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
     user-select: none;
   }
 
-  /* Iconic monochrome XP rounded Start button */
   .start-btn {
     height: 27px;
     padding: 0 13px 0 10px;
@@ -169,6 +188,10 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
     background: #141414;
     box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4);
     transform: translateY(1px);
+  }
+
+  .start-label-mobile {
+    display: none;
   }
 
   .start-glyph {
@@ -237,6 +260,10 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
   .taskbar-tasks :global(.task-tab.is-minimized) {
     opacity: 0.72;
     font-style: italic;
+  }
+
+  .mobile-dock-actions {
+    display: none;
   }
 
   .system-tray {
@@ -426,22 +453,90 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
     color: var(--ink-primary);
   }
 
-  @media (max-width: 640px) {
-    .tray-chip,
-    .tray-sep:first-of-type {
+  /* ========================================================================
+     Touch-First Mobile Bottom Dock (< 960px)
+     ======================================================================== */
+  @media (max-width: 959px) {
+    .xp-taskbar {
+      height: calc(var(--mobile-dock-height) + env(safe-area-inset-bottom, 0px));
+      padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px));
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .start-btn {
+      height: 34px;
+      padding: 0 13px 0 11px;
+      border-radius: 5px 14px 14px 5px;
+      font-size: 11px;
+    }
+
+    .start-label-desktop {
       display: none;
     }
 
-    .taskbar-tasks {
-      mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
-      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
-      padding-right: 10px;
+    .start-label-mobile {
+      display: inline;
     }
 
-    .taskbar-tasks :global(.task-tab) {
-      padding: 0 7px;
-      font-size: 9.5px;
-      max-width: 112px;
+    .taskbar-divider,
+    .taskbar-tasks,
+    .desktop-only-item {
+      display: none;
+    }
+
+    .mobile-dock-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .mobile-dock-btn {
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 4px;
+      background: var(--xp-btn-bg);
+      border: 1px solid #b6b6b6;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: background 0.14s, transform 0.1s;
+    }
+
+    .mobile-dock-btn:active {
+      background: var(--xp-btn-active-bg);
+      transform: translateY(1px);
+    }
+
+    .system-tray {
+      height: 32px;
+      padding: 0 9px;
+      gap: 6px;
+      font-size: 10.5px;
+    }
+
+    .tray-chip,
+    .tray-visitors-sep {
+      display: none;
+    }
+
+    .start-menu {
+      left: 10px;
+      bottom: calc(var(--mobile-dock-height) + env(safe-area-inset-bottom, 0px) + 8px);
+      width: min(260px, calc(100vw - 20px));
+    }
+
+    .start-item {
+      padding: 9px 10px;
+      font-size: 11.5px;
     }
   }
 </style>

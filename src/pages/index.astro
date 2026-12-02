@@ -4,7 +4,6 @@ import AsciiBackground from '../components/AsciiBackground.astro';
 import IntroGate from '../components/IntroGate.astro';
 import DesktopIcons from '../components/DesktopIcons.astro';
 import ProfileWindow from '../components/ProfileWindow.astro';
-import AsciiArtWindow from '../components/AsciiArtWindow.astro';
 import MusicPlayerWindow from '../components/MusicPlayerWindow.astro';
 import DiscordWindow from '../components/DiscordWindow.astro';
 import CalendarWindow from '../components/CalendarWindow.astro';
@@ -12,18 +11,25 @@ import TerminalWindow from '../components/TerminalWindow.astro';
 import Taskbar from '../components/Taskbar.astro';
 ---
 
-<Layout title="Scryptica ✝">
+<Layout title="Scryptica ☆">
   <AsciiBackground />
   <IntroGate />
 
   <main class="desktop-workspace" id="desktop-workspace">
     <DesktopIcons />
 
+    <!-- Minimalist Mobile Top Status Strip (visible only on < 960px) -->
+    <div class="mobile-top-bar" aria-hidden="true">
+      <span class="mobile-top-left">❖ scryptica.cc</span>
+      <span class="mobile-top-right">xp.silver // mono ☆</span>
+    </div>
+
     <div class="window-stage" id="window-stage">
+      <!-- Soft backdrop for mobile modal sheets (Calendar / Terminal) -->
+      <div class="mobile-sheet-backdrop" id="mobile-sheet-backdrop" aria-hidden="true"></div>
       <ProfileWindow />
-      <AsciiArtWindow />
-      <MusicPlayerWindow />
       <DiscordWindow />
+      <MusicPlayerWindow />
       <CalendarWindow />
       <TerminalWindow />
     </div>
@@ -42,28 +48,77 @@ import Taskbar from '../components/Taskbar.astro';
     overflow: hidden;
   }
 
+  .mobile-top-bar {
+    display: none;
+  }
+
   .window-stage {
     position: relative;
     width: 100%;
     height: 100%;
   }
 
+  .mobile-sheet-backdrop {
+    display: none;
+  }
+
   @media (max-width: 959px) {
     .desktop-workspace {
       height: auto;
-      min-height: calc(100vh - var(--taskbar-height));
-      min-height: calc(100dvh - var(--taskbar-height));
+      min-height: 100vh;
+      min-height: 100dvh;
       overflow: visible;
-      padding: 16px 14px calc(var(--taskbar-height) + 22px);
+      padding: 12px 14px calc(var(--mobile-dock-height) + env(safe-area-inset-bottom, 0px) + 22px);
+    }
+
+    .mobile-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 520px;
+      margin: 0 auto 10px;
+      padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid #d4d4d4;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .mobile-top-left {
+      color: var(--ink-primary);
+      font-weight: 600;
     }
 
     .window-stage {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      max-width: 540px;
+      gap: 12px;
+      max-width: 520px;
       margin: 0 auto;
       height: auto;
+    }
+
+    .mobile-sheet-backdrop {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 105;
+      background: rgba(250, 250, 250, 0.72);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s var(--ease-fluid);
+    }
+
+    .mobile-sheet-backdrop.is-visible {
+      opacity: 1;
+      pointer-events: auto;
     }
   }
 </style>

@@ -39,44 +39,45 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
         <span class="bracket br" aria-hidden="true">┘</span>
       </div>
 
-      <div class="hero-info">
+      <div class="hero-top">
         <div class="hero-heading" data-animate>
           <h1 id="hero-name">scryptica</h1>
-          <span class="hero-sigil" aria-hidden="true">✝</span>
+          <span class="hero-sigil" aria-hidden="true">☆</span>
           <span class="hero-badge">.cc</span>
         </div>
         <p class="hero-subtitle" id="hero-subtitle" data-animate>
           welcome to my corner of the internet
         </p>
+      </div>
 
-        <div class="hero-actions" data-animate>
-          <a
-            href="https://github.com/Scryptica"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="xp-btn xp-btn-dark"
-            data-scramble-hover
-          >
-            <Icon name="mdi:github" size={13} />
-            <span>github</span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </a>
+      <div class="hero-actions" data-animate>
+        <a
+          href="https://github.com/Scryptica"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="xp-btn xp-btn-dark"
+          data-scramble-hover
+        >
+          <Icon name="mdi:github" size={13} />
+          <span>github</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
 
-          <button type="button" class="xp-btn" id="copy-discord-btn">
-            <Icon name="mdi:content-copy" size={12} />
-            <span id="copy-discord-label">discord id</span>
-          </button>
+        <button type="button" class="xp-btn" id="copy-discord-btn">
+          <Icon name="mdi:content-copy" size={12} />
+          <span id="copy-discord-label">discord id</span>
+        </button>
 
-          <button type="button" class="xp-btn" data-open-window="win-terminal">
-            <span class="cmd-glyph" aria-hidden="true">&gt;_</span>
-            <span>cmd</span>
-          </button>
-        </div>
+        <button type="button" class="xp-btn" data-open-window="win-terminal">
+          <span class="cmd-glyph" aria-hidden="true">&gt;_</span>
+          <span>cmd</span>
+        </button>
       </div>
     </div>
 
-    <div class="ascii-divider" data-animate aria-hidden="true">
-      <span>· · ✦ · ·</span>
+    <!-- Living Minimalist ASCII Wave Ribbon -->
+    <div class="ascii-wave-strip" data-animate aria-hidden="true">
+      <span class="ascii-wave-line" id="profile-ascii-wave">· · ─ ─ ~ ✦ ~ ─ ─ · ·</span>
     </div>
 
     <!-- Bio Document -->
@@ -92,7 +93,7 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
       </p>
     </article>
 
-    <!-- Minimalist "Currently" Metadata Grid (inspired by retro-web personal cards) -->
+    <!-- Minimalist "Currently" Metadata Grid -->
     <div class="currently-grid" data-animate>
       <div class="meta-item">
         <span class="meta-key">madrid</span>
@@ -152,13 +153,18 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
   }
 
   .hero-row {
-    display: flex;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 16px;
+    row-gap: 10px;
     align-items: center;
-    gap: 16px;
     padding-top: 2px;
   }
 
   .avatar-frame {
+    grid-column: 1;
+    grid-row: 1 / span 2;
     position: relative;
     padding: 5px;
     flex-shrink: 0;
@@ -204,8 +210,9 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
   .bracket.bl { bottom: 0; left: 0; }
   .bracket.br { bottom: 0; right: 0; }
 
-  .hero-info {
-    flex: 1;
+  .hero-top {
+    grid-column: 2;
+    grid-row: 1;
     min-width: 0;
   }
 
@@ -226,7 +233,7 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
   }
 
   .hero-sigil {
-    font-size: 15px;
+    font-size: 16px;
     color: var(--ink-secondary);
     line-height: 1;
   }
@@ -252,10 +259,11 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
   }
 
   .hero-actions {
+    grid-column: 2;
+    grid-row: 2;
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin-top: 11px;
   }
 
   .hero-actions .xp-btn {
@@ -270,6 +278,31 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
     opacity: 0.85;
   }
 
+  .ascii-wave-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 2px 0;
+    user-select: none;
+  }
+
+  .ascii-wave-strip::before,
+  .ascii-wave-strip::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #dcdcdc, transparent);
+  }
+
+  .ascii-wave-line {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
   .bio-box {
     padding: 12px 14px;
     background: #fafafa;
@@ -280,7 +313,7 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
 
   .bio-box p {
     font-size: 12.5px;
-    line-height: 1.68;
+    line-height: 1.66;
     color: var(--ink-secondary);
   }
 
@@ -305,7 +338,7 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px 10px;
-    padding-top: 4px;
+    padding-top: 2px;
   }
 
   .meta-item {
@@ -335,15 +368,67 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
     text-align: right;
   }
 
-  @media (max-width: 520px) {
+  /* Compact, balanced mobile polish */
+  @media (max-width: 560px) {
+    .profile-wrap {
+      gap: 10px;
+    }
+
     .hero-row {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 12px;
+      column-gap: 12px;
+      row-gap: 10px;
+    }
+
+    .avatar-frame {
+      grid-row: 1;
+    }
+
+    .hero-avatar {
+      width: 56px;
+      height: 56px;
+    }
+
+    h1 {
+      font-size: 18px;
+    }
+
+    .hero-subtitle {
+      font-size: 10.5px;
+    }
+
+    .hero-actions {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .hero-actions .xp-btn {
+      width: 100%;
+      padding: 6px 6px;
+      font-size: 10px;
+      min-height: 32px;
+    }
+
+    .bio-box {
+      padding: 10px 12px;
+    }
+
+    .bio-box p {
+      font-size: 12px;
+      line-height: 1.6;
     }
 
     .currently-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px 6px;
+    }
+
+    .meta-item {
+      padding: 5px 7px;
+      font-size: 9.5px;
+      gap: 4px;
     }
   }
 </style>
@@ -351,16 +436,34 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
 <script>
   import { scrambleText } from '../scripts/ascii-scramble';
 
-  // Braille spinner in path bar
+  // Braille spinner in path bar + live gently rippling ASCII wave ribbon
   const spinnerEl = document.getElementById('profile-spinner');
+  const waveEl = document.getElementById('profile-ascii-wave');
   const FRAMES = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
+  const WAVE_GLYPHS = ['·', ':', '-', '~', '=', '─'];
   let idx = 0;
+  let waveTick = 0;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (spinnerEl && !reducedMotion) {
+
+  if (!reducedMotion) {
     setInterval(() => {
       idx = (idx + 1) % FRAMES.length;
-      spinnerEl.textContent = FRAMES[idx];
-    }, 110);
+      if (spinnerEl) spinnerEl.textContent = FRAMES[idx];
+
+      if (waveEl) {
+        waveTick += 0.32;
+        const half = 6;
+        const left: string[] = [];
+        for (let i = 0; i < half; i++) {
+          const s = Math.sin(waveTick - i * 0.72) * 0.5 + 0.5;
+          const g = WAVE_GLYPHS[Math.min(WAVE_GLYPHS.length - 1, Math.floor(s * WAVE_GLYPHS.length))];
+          left.push(g);
+        }
+        const right = [...left].reverse();
+        const center = Math.sin(waveTick * 0.5) > 0 ? '☆' : '✦';
+        waveEl.textContent = `${left.join(' ')} ${center} ${right.join(' ')}`;
+      }
+    }, 120);
   }
 
   // Trigger fluid ASCII reveal on workspace entrance
@@ -369,9 +472,9 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
     () => {
       const heroName = document.getElementById('hero-name');
       const heroSub = document.getElementById('hero-subtitle');
-      if (heroName) scrambleText(heroName, 'scryptica', { duration: 480, delay: 180 });
+      if (heroName) scrambleText(heroName, 'scryptica', { duration: 480, delay: 160 });
       if (heroSub) {
-        scrambleText(heroSub, 'welcome to my corner of the internet', { duration: 640, delay: 260 });
+        scrambleText(heroSub, 'welcome to my corner of the internet', { duration: 640, delay: 240 });
       }
     },
     { once: true }

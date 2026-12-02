@@ -30,7 +30,7 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
 
       <div class="discord-meta">
         <div class="discord-name-row">
-          <span class="discord-name" id="discord-name">scryptica ✝</span>
+          <span class="discord-name" id="discord-name">scryptica ☆</span>
           <span class="discord-pill" id="discord-pill">[○] offline</span>
         </div>
         <span class="discord-handle" id="discord-handle">@scryptica · 1339294952202571938</span>
@@ -195,8 +195,9 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
         pillEl.textContent = `[${meta.glyph}] ${meta.label}`;
         pillEl.className = `discord-pill ${statusKey === 'online' ? 'is-online' : ''}`;
       }
-      if (nameEl && d.discord_user?.global_name) {
-        nameEl.textContent = d.discord_user.global_name;
+      if (nameEl) {
+        const handle = d.discord_user?.username || 'scryptica';
+        nameEl.textContent = `${handle} ☆`;
       }
       if (handleEl && d.discord_user?.username) {
         handleEl.textContent = `@${d.discord_user.username} · ${DISCORD_USER_ID}`;

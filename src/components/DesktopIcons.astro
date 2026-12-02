@@ -3,9 +3,8 @@ import { Icon } from 'astro-icon/components';
 
 const icons = [
   { id: 'win-profile', label: 'About Me', icon: 'mdi:account-outline' },
-  { id: 'win-ascii', label: 'ASCII Art', icon: 'mdi:matrix' },
-  { id: 'win-music', label: 'CD Player', icon: 'mdi:disc' },
   { id: 'win-discord', label: 'Discord', icon: 'mdi:discord' },
+  { id: 'win-music', label: 'CD Player', icon: 'mdi:disc' },
   { id: 'win-calendar', label: 'Calendar', icon: 'mdi:calendar-blank-outline' },
   { id: 'win-terminal', label: 'Terminal', icon: 'mdi:console-line' },
 ];
@@ -120,23 +119,10 @@ const icons = [
     white-space: nowrap;
   }
 
+  /* On mobile, hide desktop shortcut column so profile is immediately front & center */
   @media (max-width: 959px) {
     .desktop-icons {
-      position: relative;
-      top: auto;
-      left: auto;
-      width: 100%;
-      flex-direction: row;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px;
-      margin-bottom: 12px;
-      z-index: 2;
-    }
-
-    .desktop-icon {
-      width: 72px;
-      padding: 6px 4px;
+      display: none;
     }
   }
 </style>

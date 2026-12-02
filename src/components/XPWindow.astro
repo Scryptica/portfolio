@@ -4,6 +4,7 @@ interface Props {
   title: string;
   taskbarLabel?: string;
   initialOpen?: boolean;
+  mobileModal?: boolean;
   statusLeft?: string;
   statusRight?: string;
   class?: string;
@@ -14,6 +15,7 @@ const {
   title,
   taskbarLabel = title,
   initialOpen = true,
+  mobileModal = false,
   statusLeft,
   statusRight,
   class: className = '',
@@ -21,12 +23,13 @@ const {
 ---
 
 <section
-  class={`xp-window ${className}`}
+  class={`xp-window ${mobileModal ? 'is-mobile-modal' : 'is-mobile-card'} ${className}`}
   id={id}
   data-window-id={id}
   data-window-title={title}
   data-taskbar-label={taskbarLabel}
   data-default-open={initialOpen ? 'true' : 'false'}
+  data-mobile-modal={mobileModal ? 'true' : 'false'}
   aria-label={title}
 >
   <header class="xp-titlebar" data-window-drag>
@@ -261,35 +264,96 @@ const {
     color: var(--ink-subtle);
   }
 
+  /* ========================================================================
+     First-Class Mobile XP Silver Presentation (< 960px)
+     ======================================================================== */
   @media (max-width: 959px) {
-    .xp-window {
+    .xp-window.is-mobile-card {
       position: relative !important;
       left: auto !important;
       top: auto !important;
       width: 100% !important;
       height: auto !important;
-      transform: none !important;
+      border-color: #bcbcbc;
+      box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.055),
+        0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .xp-window.is-mobile-card .xp-titlebar {
+      background: var(--xp-title-active-bg);
+      border-bottom-color: #c2c2c2;
+      height: 32px;
+      cursor: default;
+    }
+
+    .xp-window.is-mobile-card .xp-title-text,
+    .xp-window.is-mobile-card .xp-title-icon {
+      color: var(--ink-primary);
+    }
+
+    .xp-window.is-mobile-card .xp-window-body {
+      padding: 14px;
+    }
+
+    /* Core mobile cards keep clean fold/unfold (minimize) and hide close/maximize */
+    .xp-window.is-mobile-card .xp-ctrl-btn[data-window-action='maximize'],
+    .xp-window.is-mobile-card .xp-ctrl-btn[data-window-action='close'] {
+      display: none;
+    }
+
+    .xp-window.is-mobile-card .xp-ctrl-btn {
+      width: 24px;
+      height: 22px;
+    }
+
+    .xp-window.is-mobile-card.is-minimized {
+      pointer-events: auto;
+    }
+
+    .xp-window.is-mobile-card.is-minimized .xp-window-body,
+    .xp-window.is-mobile-card.is-minimized .xp-statusbar {
+      display: none;
+    }
+
+    /* Tool windows (Calendar / Terminal) appear as floating centered XP modal sheets */
+    .xp-window.is-mobile-modal {
+      position: fixed !important;
+      left: 50% !important;
+      top: 50% !important;
+      width: min(92vw, 430px) !important;
+      max-height: 76dvh;
+      transform: translate(-50%, -50%) !important;
+      z-index: 112 !important;
+      border-color: var(--border-outer-active);
+      box-shadow:
+        0 24px 56px rgba(0, 0, 0, 0.16),
+        0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .xp-window.is-mobile-modal .xp-titlebar {
+      background: var(--xp-title-active-bg);
+      height: 34px;
+      cursor: default;
+    }
+
+    .xp-window.is-mobile-modal .xp-title-text,
+    .xp-window.is-mobile-modal .xp-title-icon {
+      color: var(--ink-primary);
+    }
+
+    .xp-window.is-mobile-modal .xp-ctrl-btn[data-window-action='minimize'],
+    .xp-window.is-mobile-modal .xp-ctrl-btn[data-window-action='maximize'] {
+      display: none;
+    }
+
+    .xp-window.is-mobile-modal .xp-ctrl-close {
+      width: 26px;
+      height: 24px;
     }
 
     .xp-window.is-closed {
       display: none !important;
-    }
-
-    .xp-window.is-minimized .xp-window-body,
-    .xp-window.is-minimized .xp-statusbar {
-      display: none;
-    }
-
-    .xp-window.is-minimized {
-      pointer-events: auto;
-    }
-
-    .xp-titlebar {
-      cursor: default;
-    }
-
-    .xp-ctrl-btn[data-window-action='maximize'] {
-      display: none;
     }
   }
 </style>
