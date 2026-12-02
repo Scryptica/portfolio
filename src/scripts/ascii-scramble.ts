@@ -69,14 +69,3 @@ export function scrambleText(
 
   activeRuns.set(el, requestAnimationFrame(step));
 }
-
-export function bindHoverScramble(root: ParentNode = document): void {
-  const elements = root.querySelectorAll<HTMLElement>('[data-scramble-hover]');
-  elements.forEach((el) => {
-    const original = el.textContent ?? '';
-    el.dataset.scrambleText = original;
-    el.addEventListener('mouseenter', () => {
-      scrambleText(el, original, { duration: 340 });
-    });
-  });
-}
