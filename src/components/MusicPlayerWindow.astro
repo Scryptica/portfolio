@@ -1,0 +1,614 @@
+---
+import { Icon } from 'astro-icon/components';
+import XPWindow from './XPWindow.astro';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const musicDir = path.join(process.cwd(), 'public', 'music');
+const extensions = ['.mp3', '.ogg', '.wav', '.m4a', '.flac'];
+let trackList: string[] = [];
+
+if (fs.existsSync(musicDir)) {
+  trackList = fs
+    .readdirSync(musicDir)
+    .filter((f) => extensions.includes(path.extname(f).toLowerCase()))
+    .sort()
+    .map((f) => `/music/${f}`);
+}
+---
+
+<XPWindow
+  id="win-music"
+  title="cd_player.exe"
+  taskbarLabel="cd_player.exe"
+  initialOpen={true}
+  statusLeft="web audio · gain"
+  statusRight="vol 5%"
+>
+  <Icon slot="icon" name="mdi:disc" size={13} />
+
+  <div class="cd-player" data-tracks={JSON.stringify(trackList)}>
+    <!-- Monochrome Recessed LCD Screen with Live ASCII Equalizer -->
+    <div class="lcd-screen xp-inset" data-animate>
+      <div class="lcd-top">
+        <span class="ascii-disc" id="ascii-disc" aria-hidden="true">[○]</span>
+        <span class="now-playing" id="now-playing">Loading tracks...</span>
+        <span class="lcd-badge" id="lcd-state">IDLE</span>
+      </div>
+      <div class="ascii-eq" id="ascii-eq" aria-hidden="true">
+        ····························
+      </div>
+    </div>
+
+    <!-- Classic XP Track Selector Dropdown (homage to CD Player reference) -->
+    <div class="track-select-row" data-animate>
+      <label class="sr-only" for="track-select">Select track</label>
+      <select id="track-select" class="xp-select" aria-label="Select track"></select>
+    </div>
+
+    <!-- Seekable Progress Bar -->
+    <div class="progress-row" data-animate>
+      <span class="time-code" id="current-time">0:00</span>
+      <div class="progress-bar xp-inset" id="progress-bar" role="slider" aria-label="Track progress" tabindex="0">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <span class="time-code" id="duration">0:00</span>
+    </div>
+
+    <!-- Transport Controls + Volume -->
+    <div class="controls-bar" data-animate>
+      <div class="transport-group">
+        <button type="button" class="xp-btn ctrl-btn" id="prev-btn" aria-label="Previous track" title="Previous">
+          <Icon name="mdi:skip-previous" size={15} />
+        </button>
+        <button type="button" class="xp-btn xp-btn-dark ctrl-btn play-btn" id="play-btn" aria-label="Play or pause" title="Play / Pause">
+          <Icon name="mdi:play" size={16} />
+        </button>
+        <button type="button" class="xp-btn ctrl-btn" id="next-btn" aria-label="Next track" title="Next">
+          <Icon name="mdi:skip-next" size={15} />
+        </button>
+      </div>
+
+      <div class="volume-wrap">
+        <Icon name="mdi:volume-low" size={13} class="vol-icon" />
+        <input
+          type="range"
+          id="volume-slider"
+          min="0"
+          max="100"
+          value="5"
+          class="xp-slider"
+          aria-label="Volume"
+        />
+        <span class="vol-pct" id="vol-pct">5%</span>
+      </div>
+    </div>
+  </div>
+</XPWindow>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .cd-player {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .lcd-screen {
+    padding: 8px 10px;
+    background: #f5f5f5;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .lcd-top {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+  }
+
+  .ascii-disc {
+    color: var(--ink-primary);
+    flex-shrink: 0;
+    font-weight: 600;
+  }
+
+  .now-playing {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--ink-primary);
+    font-weight: 500;
+  }
+
+  .lcd-badge {
+    flex-shrink: 0;
+    font-size: 9px;
+    padding: 1px 4px;
+    border: 1px solid #c6c6c6;
+    border-radius: 2px;
+    background: #ffffff;
+    color: var(--ink-muted);
+    letter-spacing: 0.05em;
+  }
+
+  .lcd-badge.is-playing {
+    background: #1a1a1a;
+    border-color: #1a1a1a;
+    color: #ffffff;
+  }
+
+  .ascii-eq {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.1;
+    letter-spacing: 0.08em;
+    color: var(--ink-secondary);
+    text-align: center;
+    user-select: none;
+    height: 14px;
+    overflow: hidden;
+  }
+
+  .track-select-row {
+    display: flex;
+  }
+
+  .xp-select {
+    width: 100%;
+    padding: 4px 8px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--ink-primary);
+    background: #ffffff;
+    border: 1px solid #bdbdbd;
+    border-radius: 3px;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+    outline: none;
+    cursor: pointer;
+  }
+
+  .xp-select:focus {
+    border-color: #555555;
+  }
+
+  .progress-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .time-code {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    color: var(--ink-muted);
+    min-width: 28px;
+    text-align: center;
+    user-select: none;
+  }
+
+  .progress-bar {
+    flex: 1;
+    height: 8px;
+    background: #efefef;
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #4a4a4a 0%, #1c1c1c 100%);
+    transition: width 0.25s linear;
+  }
+
+  .controls-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .transport-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .ctrl-btn {
+    width: 30px;
+    height: 26px;
+    padding: 0;
+  }
+
+  .play-btn {
+    width: 36px;
+    height: 28px;
+  }
+
+  .volume-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+    color: var(--ink-muted);
+  }
+
+  .vol-icon {
+    flex-shrink: 0;
+  }
+
+  .xp-slider {
+    flex: 1;
+    min-width: 44px;
+    height: 4px;
+    appearance: none;
+    -webkit-appearance: none;
+    background: #dcdcdc;
+    border: 1px solid #c4c4c4;
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .xp-slider::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 11px;
+    height: 14px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #ffffff 0%, #dedede 100%);
+    border: 1px solid #6e6e6e;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+    cursor: pointer;
+  }
+
+  .xp-slider::-moz-range-thumb {
+    width: 11px;
+    height: 14px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #ffffff 0%, #dedede 100%);
+    border: 1px solid #6e6e6e;
+    cursor: pointer;
+  }
+
+  .vol-pct {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    color: var(--ink-muted);
+    min-width: 24px;
+    text-align: right;
+  }
+</style>
+
+<script>
+  const player = document.querySelector('.cd-player') as HTMLElement | null;
+  const playBtn = document.getElementById('play-btn');
+  const prevBtn = document.getElementById('prev-btn');
+  const nextBtn = document.getElementById('next-btn');
+  const volumeSlider = document.getElementById('volume-slider') as HTMLInputElement | null;
+  const volPct = document.getElementById('vol-pct');
+  const nowPlaying = document.getElementById('now-playing');
+  const lcdState = document.getElementById('lcd-state');
+  const asciiDisc = document.getElementById('ascii-disc');
+  const asciiEq = document.getElementById('ascii-eq');
+  const trackSelect = document.getElementById('track-select') as HTMLSelectElement | null;
+  const progressBar = document.getElementById('progress-bar');
+  const progressFill = document.getElementById('progress-fill');
+  const currentTimeEl = document.getElementById('current-time');
+  const durationEl = document.getElementById('duration');
+
+  const audio = new Audio();
+  audio.crossOrigin = 'anonymous';
+
+  let currentIndex = 0;
+  let isPlaying = false;
+  let targetVolume = 0.05;
+  let fadeTimer: ReturnType<typeof setInterval> | null = null;
+
+  // Web Audio API (GainNode for cross-platform volume + AnalyserNode for live ASCII EQ)
+  let audioCtx: AudioContext | null = null;
+  let gainNode: GainNode | null = null;
+  let analyser: AnalyserNode | null = null;
+  let freqData: Uint8Array<ArrayBuffer> | null = null;
+
+  function ensureAudioContext() {
+    if (!audioCtx) {
+      audioCtx = new AudioContext();
+      const source = audioCtx.createMediaElementSource(audio);
+      gainNode = audioCtx.createGain();
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 64;
+      analyser.smoothingTimeConstant = 0.78;
+      freqData = new Uint8Array(analyser.frequencyBinCount);
+
+      // Connect source -> analyser -> gainNode -> destination
+      // (Connecting analyser before gainNode keeps the ASCII EQ lively even at 5% volume!)
+      source.connect(analyser);
+      analyser.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+      gainNode.gain.value = targetVolume;
+      audio.volume = 1;
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  function setVolume(val: number) {
+    if (gainNode) gainNode.gain.value = val;
+    else audio.volume = val;
+  }
+
+  function getVolume(): number {
+    return gainNode ? gainNode.gain.value : audio.volume;
+  }
+
+  const allTracks: string[] = JSON.parse(player?.dataset.tracks || '[]');
+
+  // Shuffle initial playback order
+  for (let i = allTracks.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [allTracks[i], allTracks[j]] = [allTracks[j], allTracks[i]];
+  }
+
+  function displayName(src: string): string {
+    const name = decodeURIComponent(src.split('/').pop() || 'Unknown');
+    return name.replace(/\.[^.]+$/, '').replace(/_/g, ' ');
+  }
+
+  function formatTime(seconds: number): string {
+    if (!Number.isFinite(seconds)) return '0:00';
+    const m = Math.floor(seconds / 60);
+    const s = Math.floor(seconds % 60);
+    return `${m}:${s.toString().padStart(2, '0')}`;
+  }
+
+  // Populate track dropdown
+  if (trackSelect) {
+    allTracks.forEach((src, i) => {
+      const opt = document.createElement('option');
+      opt.value = String(i);
+      opt.textContent = `${String(i + 1).padStart(2, '0')} · ${displayName(src)}`;
+      trackSelect.appendChild(opt);
+    });
+    trackSelect.addEventListener('change', () => {
+      const idx = parseInt(trackSelect.value, 10);
+      if (!Number.isNaN(idx)) transition(idx);
+    });
+  }
+
+  const PAUSE_ICON =
+    '<svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M14,19H18V5H14M6,19H10V5H6V19Z"/></svg>';
+  const PLAY_ICON =
+    '<svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M8,5.14V19.14L19,12.14L8,5.14Z"/></svg>';
+
+  function broadcastState() {
+    const track = allTracks[currentIndex] ? displayName(allTracks[currentIndex]) : '';
+    window.dispatchEvent(new CustomEvent('music:state', { detail: { playing: isPlaying, track } }));
+  }
+
+  function setPlayingState(playing: boolean) {
+    isPlaying = playing;
+    if (playBtn) playBtn.innerHTML = playing ? PAUSE_ICON : PLAY_ICON;
+    if (lcdState) {
+      lcdState.textContent = playing ? 'PLAY' : 'PAUSE';
+      lcdState.classList.toggle('is-playing', playing);
+    }
+    broadcastState();
+  }
+
+  function loadTrack(index: number) {
+    if (allTracks.length === 0) return;
+    currentIndex = index;
+    audio.src = allTracks[currentIndex];
+    const name = displayName(allTracks[currentIndex]);
+    if (nowPlaying) nowPlaying.textContent = name;
+    if (trackSelect) trackSelect.value = String(currentIndex);
+    if (progressFill) progressFill.style.width = '0%';
+    if (currentTimeEl) currentTimeEl.textContent = '0:00';
+    if (durationEl) durationEl.textContent = '0:00';
+    broadcastState();
+  }
+
+  function play() {
+    ensureAudioContext();
+    const promise = audio.play();
+    if (promise !== undefined) {
+      promise.then(() => setPlayingState(true)).catch(() => setPlayingState(false));
+    } else {
+      setPlayingState(true);
+    }
+  }
+
+  function pause() {
+    audio.pause();
+    setPlayingState(false);
+  }
+
+  const FADE_MS = 380;
+  const FADE_STEPS = 18;
+
+  function fadeOut(callback: () => void) {
+    if (fadeTimer) clearInterval(fadeTimer);
+    if (getVolume() <= 0) {
+      callback();
+      return;
+    }
+    const startVol = getVolume();
+    let tick = 0;
+    fadeTimer = setInterval(() => {
+      tick++;
+      if (tick >= FADE_STEPS) {
+        setVolume(0);
+        clearInterval(fadeTimer!);
+        fadeTimer = null;
+        callback();
+      } else {
+        setVolume(startVol * (1 - tick / FADE_STEPS));
+      }
+    }, FADE_MS / FADE_STEPS);
+  }
+
+  function fadeIn() {
+    if (fadeTimer) clearInterval(fadeTimer);
+    setVolume(0);
+    let tick = 0;
+    fadeTimer = setInterval(() => {
+      tick++;
+      if (tick >= FADE_STEPS) {
+        setVolume(targetVolume);
+        clearInterval(fadeTimer!);
+        fadeTimer = null;
+      } else {
+        setVolume(targetVolume * (tick / FADE_STEPS));
+      }
+    }, FADE_MS / FADE_STEPS);
+  }
+
+  function transition(index: number) {
+    if (!isPlaying) {
+      loadTrack(index);
+      return;
+    }
+    fadeOut(() => {
+      loadTrack(index);
+      const promise = audio.play();
+      if (promise !== undefined) {
+        promise
+          .then(() => {
+            setPlayingState(true);
+            fadeIn();
+          })
+          .catch(() => setPlayingState(false));
+      } else {
+        setPlayingState(true);
+        fadeIn();
+      }
+    });
+  }
+
+  function nextTrack() {
+    if (allTracks.length === 0) return;
+    transition((currentIndex + 1) % allTracks.length);
+  }
+
+  function prevTrack() {
+    if (allTracks.length === 0) return;
+    transition((currentIndex - 1 + allTracks.length) % allTracks.length);
+  }
+
+  if (allTracks.length === 0) {
+    if (nowPlaying) nowPlaying.textContent = 'No tracks found';
+  } else {
+    loadTrack(0);
+    document.addEventListener('profile:enter', () => play(), { once: true });
+  }
+
+  playBtn?.addEventListener('click', () => (isPlaying ? pause() : play()));
+  prevBtn?.addEventListener('click', prevTrack);
+  nextBtn?.addEventListener('click', nextTrack);
+
+  window.addEventListener('music:toggle', () => {
+    if (allTracks.length === 0) return;
+    isPlaying ? pause() : play();
+  });
+
+  volumeSlider?.addEventListener('input', () => {
+    const pct = parseInt(volumeSlider.value, 10);
+    targetVolume = pct / 100;
+    setVolume(targetVolume);
+    if (volPct) volPct.textContent = `${pct}%`;
+    const statusRight = document.querySelector('#win-music .xp-status-right');
+    if (statusRight) statusRight.textContent = `vol ${pct}%`;
+  });
+
+  audio.addEventListener('timeupdate', () => {
+    if (audio.duration) {
+      const pct = (audio.currentTime / audio.duration) * 100;
+      if (progressFill) progressFill.style.width = `${pct}%`;
+      if (currentTimeEl) currentTimeEl.textContent = formatTime(audio.currentTime);
+    }
+  });
+
+  audio.addEventListener('loadedmetadata', () => {
+    if (durationEl) durationEl.textContent = formatTime(audio.duration);
+  });
+
+  audio.addEventListener('ended', nextTrack);
+
+  progressBar?.addEventListener('click', (e) => {
+    if (!audio.duration) return;
+    const rect = progressBar.getBoundingClientRect();
+    const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    audio.currentTime = pct * audio.duration;
+  });
+
+  // Live ASCII Disc Spinner + Real-Time Web Audio ASCII Equalizer
+  const DISC_FRAMES = ['[◐]', '[◓]', '[◑]', '[◒]'];
+  const EQ_BARS = ['·', '▁', '▂', '▃', '▄', '▅', '▆', '▇', '█'];
+  const BAR_COUNT = 22;
+  let discStep = 0;
+  let lastDiscTick = 0;
+
+  function renderVisualizer(now: number) {
+    if (isPlaying) {
+      if (now - lastDiscTick > 160) {
+        discStep = (discStep + 1) % DISC_FRAMES.length;
+        if (asciiDisc) asciiDisc.textContent = DISC_FRAMES[discStep];
+        lastDiscTick = now;
+      }
+
+      if (asciiEq) {
+        let str = '';
+        if (analyser && freqData) {
+          analyser.getByteFrequencyData(freqData);
+          for (let i = 0; i < BAR_COUNT; i++) {
+            const bin = Math.min(freqData.length - 1, Math.floor((i / BAR_COUNT) * (freqData.length * 0.78)));
+            const v = freqData[bin] / 255;
+            const idx = Math.min(EQ_BARS.length - 1, Math.floor(v * EQ_BARS.length));
+            str += EQ_BARS[idx];
+          }
+        } else {
+          for (let i = 0; i < BAR_COUNT; i++) {
+            const v = (Math.sin(now * 0.008 + i * 0.6) * 0.5 + 0.5) * 0.65;
+            str += EQ_BARS[Math.floor(v * (EQ_BARS.length - 1))];
+          }
+        }
+        asciiEq.textContent = str;
+      }
+    } else {
+      if (asciiDisc) asciiDisc.textContent = '[○]';
+      if (asciiEq) {
+        // Serene breathing ASCII idle line
+        let str = '';
+        for (let i = 0; i < BAR_COUNT; i++) {
+          const wave = Math.sin(now * 0.0022 + i * 0.45);
+          str += wave > 0.62 ? '▁' : '·';
+        }
+        asciiEq.textContent = str;
+      }
+    }
+    requestAnimationFrame(renderVisualizer);
+  }
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reducedMotion) {
+    requestAnimationFrame(renderVisualizer);
+  }
+</script>

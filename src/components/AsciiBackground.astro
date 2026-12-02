@@ -1,0 +1,171 @@
+<canvas id="ascii-bg-canvas" aria-hidden="true"></canvas>
+
+<style>
+  #ascii-bg-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    display: block;
+    transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #ascii-bg-canvas.is-hidden {
+    opacity: 0;
+  }
+</style>
+
+<script>
+  const canvas = document.getElementById('ascii-bg-canvas') as HTMLCanvasElement | null;
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const CHARS = [' ', ' ', ' ', '·', '.', ':', '-', '+', '×'];
+
+    let width = 0;
+    let height = 0;
+    let cols = 0;
+    let rows = 0;
+    let cellW = 16;
+    let cellH = 18;
+    let dpr = 1;
+    let enabled = true;
+    let rafId = 0;
+
+    // Smoothly damped cursor state for subtle interactive ripple
+    const pointer = {
+      tx: -9999,
+      ty: -9999,
+      x: -9999,
+      y: -9999,
+      energy: 0,
+    };
+
+    function resize() {
+      if (!canvas || !ctx) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      cellW = width < 768 ? 18 : 16;
+      cellH = width < 768 ? 20 : 18;
+      cols = Math.ceil(width / cellW) + 1;
+      rows = Math.ceil(height / cellH) + 1;
+
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.font = `400 11px "IBM Plex Mono", "Courier New", monospace`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+    }
+
+    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        pointer.tx = e.clientX;
+        pointer.ty = e.clientY;
+        pointer.energy = Math.min(1, pointer.energy + 0.22);
+      },
+      { passive: true }
+    );
+
+    window.addEventListener('ascii-bg:toggle', () => {
+      enabled = !enabled;
+      canvas.classList.toggle('is-hidden', !enabled);
+      window.dispatchEvent(new CustomEvent('ascii-bg:state', { detail: { enabled } }));
+    });
+
+    function render(timeMs: number) {
+      if (!ctx) return;
+      const t = timeMs * 0.00055;
+
+      // Damped pointer smoothing
+      if (pointer.x < -5000 && pointer.tx > -5000) {
+        pointer.x = pointer.tx;
+        pointer.y = pointer.ty;
+      } else {
+        pointer.x += (pointer.tx - pointer.x) * 0.08;
+        pointer.y += (pointer.ty - pointer.y) * 0.08;
+      }
+      pointer.energy *= 0.96;
+
+      ctx.clearRect(0, 0, width, height);
+
+      if (enabled) {
+        for (let r = 0; r < rows; r++) {
+          const y = r * cellH + cellH * 0.5;
+          const ny = y / Math.max(height, 1);
+
+          for (let c = 0; c < cols; c++) {
+            const x = c * cellW + cellW * 0.5;
+            const nx = x / Math.max(width, 1);
+
+            // Organic Formless-inspired twin flowing halftone currents flanking left & right
+            const waveA = Math.sin(nx * 5.0 + t * 1.05 + Math.cos(ny * 3.6 - t * 0.65) * 1.15);
+            const waveB = Math.cos(ny * 4.4 - t * 0.85 + Math.sin(nx * 3.9 + t * 0.55) * 0.95);
+            const silk = (waveA * 0.55 + waveB * 0.45) * 0.5 + 0.5;
+
+            // Gentle horizontal envelope: expressive airy halftone wisps on left/right flanks, calmer center
+            const edgeBias = Math.pow(Math.abs(nx - 0.5) * 2, 1.2) * 0.42;
+            // Ethereal mid-horizon band (nod to Formless AI composition)
+            const horizonBand = Math.exp(-Math.pow((ny - 0.5) / 0.29, 2)) * 0.36;
+
+            let intensity = silk * (0.52 + edgeBias + horizonBand);
+
+            // Soft cursor ripple wave
+            const dx = x - pointer.x;
+            const dy = y - pointer.y;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < 32000 && pointer.energy > 0.01) {
+              const dist = Math.sqrt(distSq);
+              const ripple = Math.sin(dist * 0.072 - timeMs * 0.006) * 0.5 + 0.5;
+              const falloff = (1 - dist / 179) * pointer.energy;
+              intensity += ripple * falloff * 0.52;
+            }
+
+            if (intensity < 0.42) continue;
+
+            const norm = Math.min(1, (intensity - 0.42) / 0.62);
+            const idx = Math.min(CHARS.length - 1, Math.floor(norm * (CHARS.length - 1)));
+            const ch = CHARS[idx];
+            if (ch === ' ') continue;
+
+            const alpha = (0.1 + norm * 0.28).toFixed(3);
+            ctx.fillStyle = `rgba(22, 22, 22, ${alpha})`;
+            ctx.fillText(ch, x, y);
+          }
+        }
+      }
+
+      if (!reducedMotion) {
+        rafId = requestAnimationFrame(render);
+      }
+    }
+
+    resize();
+
+    if (reducedMotion) {
+      render(2400);
+    } else {
+      let running = true;
+      const loop = (now: number) => {
+        if (!running) return;
+        render(now);
+      };
+      rafId = requestAnimationFrame(loop);
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          running = false;
+          cancelAnimationFrame(rafId);
+        } else {
+          running = true;
+          rafId = requestAnimationFrame(loop);
+        }
+      });
+    }
+  }
+</script>

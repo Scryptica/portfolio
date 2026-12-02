@@ -1,0 +1,493 @@
+---
+import { Icon } from 'astro-icon/components';
+
+const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
+---
+
+<!-- Monochrome Windows XP Silver Start Menu -->
+<div class="start-menu" id="start-menu" aria-hidden="true">
+  <div class="start-header">
+    <img src={GITHUB_AVATAR} alt="Scryptica" width="34" height="34" class="start-avatar" />
+    <div class="start-user">
+      <span class="start-username">scryptica ✝</span>
+      <span class="start-sub">scryptica.cc · xp silver</span>
+    </div>
+  </div>
+
+  <div class="start-list">
+    <button type="button" class="start-item" data-open-window="win-profile">
+      <Icon name="mdi:account-outline" size={15} />
+      <span>about_me.txt</span>
+    </button>
+    <button type="button" class="start-item" data-open-window="win-ascii">
+      <Icon name="mdi:matrix" size={15} />
+      <span>avatar_ascii.exe</span>
+    </button>
+    <button type="button" class="start-item" data-open-window="win-music">
+      <Icon name="mdi:disc" size={15} />
+      <span>cd_player.exe</span>
+    </button>
+    <button type="button" class="start-item" data-open-window="win-discord">
+      <Icon name="mdi:discord" size={15} />
+      <span>discord.lnk</span>
+    </button>
+    <button type="button" class="start-item" data-open-window="win-calendar">
+      <Icon name="mdi:calendar-blank-outline" size={15} />
+      <span>calendar.exe</span>
+    </button>
+    <button type="button" class="start-item" data-open-window="win-terminal">
+      <Icon name="mdi:console-line" size={15} />
+      <span>cmd.exe</span>
+    </button>
+
+    <div class="start-divider"></div>
+
+    <button type="button" class="start-item" id="start-reset-layout">
+      <Icon name="mdi:view-grid-outline" size={15} />
+      <span>reset window layout</span>
+    </button>
+    <button type="button" class="start-item" id="start-toggle-ascii">
+      <Icon name="mdi:blur" size={15} />
+      <span id="start-ascii-label">ambient ascii: on</span>
+    </button>
+  </div>
+
+  <div class="start-footer">
+    <a
+      href="https://github.com/Scryptica"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="start-footer-link"
+    >
+      <Icon name="mdi:github" size={14} />
+      <span>github.com/Scryptica ↗</span>
+    </a>
+  </div>
+</div>
+
+<!-- Windows XP Silver Taskbar -->
+<footer class="xp-taskbar" id="xp-taskbar" role="contentinfo">
+  <button
+    type="button"
+    class="start-btn"
+    id="start-btn"
+    aria-haspopup="true"
+    aria-expanded="false"
+    aria-controls="start-menu"
+  >
+    <span class="start-glyph" aria-hidden="true">❖</span>
+    <span>Start</span>
+  </button>
+
+  <div class="taskbar-divider" aria-hidden="true"></div>
+
+  <div class="taskbar-tasks" id="taskbar-tasks" role="tablist" aria-label="Open windows"></div>
+
+  <div class="system-tray">
+    <button
+      type="button"
+      class="tray-btn"
+      id="tray-audio-btn"
+      title="Toggle ambient music"
+      aria-label="Toggle music playback"
+    >
+      <span id="tray-audio-glyph" aria-hidden="true">♪</span>
+      <span class="tray-audio-state" id="tray-audio-state">off</span>
+    </button>
+
+    <span class="tray-sep" aria-hidden="true">│</span>
+
+    <span class="tray-chip" title="Total visitors">
+      <Icon name="mdi:eye-outline" size={12} />
+      <span id="tray-visitors">—</span>
+    </span>
+
+    <span class="tray-sep" aria-hidden="true">│</span>
+
+    <button
+      type="button"
+      class="tray-clock-btn"
+      data-open-window="win-calendar"
+      title="Open calendar (Europe/Madrid)"
+    >
+      <span id="tray-clock">--:--</span>
+    </button>
+  </div>
+</footer>
+
+<style>
+  .xp-taskbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--taskbar-height);
+    z-index: 120;
+    background: var(--xp-taskbar-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid #b4b4b4;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      0 -4px 16px rgba(0, 0, 0, 0.05);
+    padding: 0 8px 0 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    user-select: none;
+  }
+
+  /* Iconic monochrome XP rounded Start button */
+  .start-btn {
+    height: 27px;
+    padding: 0 13px 0 10px;
+    border-radius: 4px 12px 12px 4px;
+    background: linear-gradient(180deg, #3c3c3c 0%, #242424 52%, #181818 100%);
+    border: 1px solid #121212;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.25),
+      0 1px 3px rgba(0, 0, 0, 0.16);
+    color: #ffffff;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.16s, transform 0.12s;
+  }
+
+  .start-btn:hover {
+    background: linear-gradient(180deg, #4b4b4b 0%, #2f2f2f 52%, #1f1f1f 100%);
+  }
+
+  .start-btn.is-open,
+  .start-btn:active {
+    background: #141414;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4);
+    transform: translateY(1px);
+  }
+
+  .start-glyph {
+    font-size: 11px;
+    opacity: 0.9;
+  }
+
+  .taskbar-divider {
+    width: 1px;
+    height: 20px;
+    background: #c0c0c0;
+    box-shadow: 1px 0 0 rgba(255, 255, 255, 0.85);
+    flex-shrink: 0;
+    margin: 0 2px;
+  }
+
+  .taskbar-tasks {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .taskbar-tasks::-webkit-scrollbar {
+    display: none;
+  }
+
+  .taskbar-tasks :global(.task-tab) {
+    height: 26px;
+    max-width: 148px;
+    padding: 0 10px;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--ink-secondary);
+    background: linear-gradient(180deg, #ffffff 0%, #ececec 52%, #e2e2e2 100%);
+    border: 1px solid #b4b4b4;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 0;
+    transition: all 0.15s var(--ease-fluid);
+  }
+
+  .taskbar-tasks :global(.task-tab:hover) {
+    border-color: #787878;
+    color: var(--ink-primary);
+  }
+
+  .taskbar-tasks :global(.task-tab.is-active) {
+    background: linear-gradient(180deg, #dcdcdc 0%, #e7e7e7 100%);
+    border-color: #7c7c7c;
+    color: var(--ink-primary);
+    font-weight: 600;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+
+  .taskbar-tasks :global(.task-tab.is-minimized) {
+    opacity: 0.72;
+    font-style: italic;
+  }
+
+  .system-tray {
+    height: 26px;
+    padding: 0 9px;
+    background: linear-gradient(180deg, #e8e8e8 0%, #f3f3f3 100%);
+    border: 1px solid #bcbcbc;
+    border-radius: 3px;
+    box-shadow:
+      inset 0 1px 2px rgba(0, 0, 0, 0.06),
+      0 1px 0 rgba(255, 255, 255, 0.8);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--ink-secondary);
+    flex-shrink: 0;
+  }
+
+  .tray-btn,
+  .tray-clock-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    padding: 2px 3px;
+    border-radius: 2px;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .tray-btn:hover,
+  .tray-clock-btn:hover {
+    background: rgba(0, 0, 0, 0.06);
+    color: var(--ink-primary);
+  }
+
+  .tray-audio-state {
+    font-size: 9.5px;
+    color: var(--ink-muted);
+  }
+
+  .tray-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+  }
+
+  .tray-sep {
+    color: #c2c2c2;
+    font-size: 10px;
+  }
+
+  .tray-clock-btn {
+    color: var(--ink-primary);
+    font-weight: 500;
+  }
+
+  /* Start Menu Popup */
+  .start-menu {
+    position: fixed;
+    left: 6px;
+    bottom: calc(var(--taskbar-height) + 6px);
+    width: 248px;
+    z-index: 130;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid #888888;
+    border-radius: 7px 7px 3px 3px;
+    box-shadow: var(--shadow-window-active);
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+    transform-origin: bottom left;
+    pointer-events: none;
+    transition:
+      opacity 0.2s var(--ease-fluid),
+      transform 0.22s var(--ease-fluid);
+  }
+
+  .start-menu.is-open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  .start-header {
+    padding: 11px 12px;
+    background: var(--xp-title-active-bg);
+    border-bottom: 1px solid #c2c2c2;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .start-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 4px;
+    object-fit: cover;
+    border: 1px solid #9e9e9e;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    filter: grayscale(100%) contrast(1.05);
+  }
+
+  .start-user {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .start-username {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+
+  .start-sub {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    color: var(--ink-muted);
+  }
+
+  .start-list {
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .start-item {
+    width: 100%;
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    border-radius: 3px;
+    padding: 7px 9px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-primary);
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.14s, border-color 0.14s;
+  }
+
+  .start-item:hover {
+    background: #f0f0f0;
+    border-color: #d4d4d4;
+  }
+
+  .start-divider {
+    height: 1px;
+    background: #e4e4e4;
+    margin: 4px 6px;
+  }
+
+  .start-footer {
+    padding: 7px 10px;
+    background: #f4f4f4;
+    border-top: 1px solid #dcdcdc;
+  }
+
+  .start-footer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--ink-secondary);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .start-footer-link:hover {
+    color: var(--ink-primary);
+  }
+
+  @media (max-width: 640px) {
+    .tray-chip,
+    .tray-sep:first-of-type {
+      display: none;
+    }
+
+    .taskbar-tasks {
+      mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+      padding-right: 10px;
+    }
+
+    .taskbar-tasks :global(.task-tab) {
+      padding: 0 7px;
+      font-size: 9.5px;
+      max-width: 112px;
+    }
+  }
+</style>
+
+<script>
+  const trayClock = document.getElementById('tray-clock');
+  const trayVisitors = document.getElementById('tray-visitors');
+  const trayAudioBtn = document.getElementById('tray-audio-btn');
+  const trayAudioState = document.getElementById('tray-audio-state');
+  const startAsciiBtn = document.getElementById('start-toggle-ascii');
+  const startAsciiLabel = document.getElementById('start-ascii-label');
+
+  function updateTrayClock() {
+    if (!trayClock) return;
+    trayClock.textContent = new Date().toLocaleTimeString('es-ES', {
+      timeZone: 'Europe/Madrid',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+  }
+  updateTrayClock();
+  setInterval(updateTrayClock, 1000);
+
+  window.addEventListener('visitors:update', ((e: CustomEvent<{ count: string }>) => {
+    if (trayVisitors && e.detail?.count) {
+      trayVisitors.textContent = e.detail.count;
+    }
+  }) as EventListener);
+
+  trayAudioBtn?.addEventListener('click', () => {
+    window.dispatchEvent(new Event('music:toggle'));
+  });
+
+  window.addEventListener('music:state', ((e: CustomEvent<{ playing: boolean }>) => {
+    if (trayAudioState) {
+      trayAudioState.textContent = e.detail?.playing ? 'on' : 'off';
+    }
+  }) as EventListener);
+
+  startAsciiBtn?.addEventListener('click', () => {
+    window.dispatchEvent(new Event('ascii-bg:toggle'));
+  });
+
+  window.addEventListener('ascii-bg:state', ((e: CustomEvent<{ enabled: boolean }>) => {
+    if (startAsciiLabel) {
+      startAsciiLabel.textContent = `ambient ascii: ${e.detail?.enabled ? 'on' : 'off'}`;
+    }
+  }) as EventListener);
+</script>

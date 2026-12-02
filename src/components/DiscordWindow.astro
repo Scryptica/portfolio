@@ -1,0 +1,243 @@
+---
+import { Icon } from 'astro-icon/components';
+import XPWindow from './XPWindow.astro';
+
+const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
+---
+
+<XPWindow
+  id="win-discord"
+  title="discord.lnk"
+  taskbarLabel="discord.lnk"
+  initialOpen={true}
+  statusLeft="lanyard.rest"
+  statusRight="id: 1339...1938"
+>
+  <Icon slot="icon" name="mdi:discord" size={13} />
+
+  <div class="discord-card">
+    <div class="discord-top" data-animate>
+      <div class="discord-avatar-wrap">
+        <img
+          src={GITHUB_AVATAR}
+          alt="Discord avatar"
+          width="48"
+          height="48"
+          class="discord-avatar"
+        />
+        <span class="mono-status-dot is-offline" id="discord-dot" aria-hidden="true"></span>
+      </div>
+
+      <div class="discord-meta">
+        <div class="discord-name-row">
+          <span class="discord-name" id="discord-name">scryptica ✝</span>
+          <span class="discord-pill" id="discord-pill">[○] offline</span>
+        </div>
+        <span class="discord-handle" id="discord-handle">@scryptica · 1339294952202571938</span>
+        <span class="discord-activity" id="discord-activity">» syncing presence...</span>
+      </div>
+    </div>
+  </div>
+</XPWindow>
+
+<style>
+  .discord-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .discord-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .discord-avatar-wrap {
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .discord-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid #b4b4b4;
+    filter: grayscale(100%) contrast(1.05);
+    display: block;
+  }
+
+  /* Strictly monochrome status indicators */
+  .mono-status-dot {
+    position: absolute;
+    right: -1px;
+    bottom: -1px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    background: #b8b8b8;
+    transition: background-color 0.3s, box-shadow 0.3s;
+  }
+
+  .mono-status-dot.is-online {
+    background: #141414;
+    box-shadow: 0 0 0 1px rgba(20, 20, 20, 0.25);
+  }
+
+  .mono-status-dot.is-idle {
+    background: linear-gradient(135deg, #2a2a2a 50%, #d4d4d4 50%);
+  }
+
+  .mono-status-dot.is-dnd {
+    background: #333333;
+  }
+
+  .mono-status-dot.is-offline {
+    background: #dcdcdc;
+    box-shadow: inset 0 0 0 2px #9a9a9a;
+  }
+
+  .discord-meta {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .discord-name-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .discord-name {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .discord-pill {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    color: var(--ink-secondary);
+    background: #f2f2f2;
+    border: 1px solid #d4d4d4;
+    border-radius: 2px;
+    padding: 1px 5px;
+  }
+
+  .discord-pill.is-online {
+    background: #181818;
+    border-color: #181818;
+    color: #ffffff;
+  }
+
+  .discord-handle {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .discord-activity {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--ink-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-top: 1px;
+  }
+</style>
+
+<script>
+  const DISCORD_USER_ID = '1339294952202571938';
+
+  const dotEl = document.getElementById('discord-dot');
+  const pillEl = document.getElementById('discord-pill');
+  const nameEl = document.getElementById('discord-name');
+  const handleEl = document.getElementById('discord-handle');
+  const activityEl = document.getElementById('discord-activity');
+
+  const STATUS_META: Record<string, { glyph: string; label: string; cls: string }> = {
+    online: { glyph: '●', label: 'online', cls: 'is-online' },
+    idle: { glyph: '◐', label: 'idle', cls: 'is-idle' },
+    dnd: { glyph: '⊖', label: 'dnd', cls: 'is-dnd' },
+    offline: { glyph: '○', label: 'offline', cls: 'is-offline' },
+  };
+
+  async function fetchDiscordPresence() {
+    try {
+      const res = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_USER_ID}`);
+      const json = await res.json();
+
+      if (!json?.success || !json.data) throw new Error('Unavailable');
+
+      const d = json.data;
+      const statusKey = (d.discord_status as string) || 'offline';
+      const meta = STATUS_META[statusKey] || STATUS_META.offline;
+
+      if (dotEl) {
+        dotEl.className = `mono-status-dot ${meta.cls}`;
+      }
+      if (pillEl) {
+        pillEl.textContent = `[${meta.glyph}] ${meta.label}`;
+        pillEl.className = `discord-pill ${statusKey === 'online' ? 'is-online' : ''}`;
+      }
+      if (nameEl && d.discord_user?.global_name) {
+        nameEl.textContent = d.discord_user.global_name;
+      }
+      if (handleEl && d.discord_user?.username) {
+        handleEl.textContent = `@${d.discord_user.username} · ${DISCORD_USER_ID}`;
+      }
+
+      // Extract custom status or current non-custom activity cleanly
+      let activitySummary = meta.label;
+      const activities = Array.isArray(d.activities) ? d.activities : [];
+      const custom = activities.find((a: any) => a.type === 4 && a.state);
+      const playing = activities.find((a: any) => a.type !== 4 && a.name);
+
+      if (activityEl) {
+        if (custom?.state && playing?.name) {
+          activityEl.textContent = `» ${custom.state} · ${playing.name}`;
+          activitySummary = custom.state;
+        } else if (custom?.state) {
+          activityEl.textContent = `» ${custom.state}`;
+          activitySummary = custom.state;
+        } else if (playing?.name) {
+          activityEl.textContent = `» ${playing.name}${playing.details ? ` — ${playing.details}` : ''}`;
+          activitySummary = playing.name;
+        } else {
+          activityEl.textContent =
+            statusKey === 'offline' ? '» away from keyboard' : '» idle in workspace';
+        }
+      }
+
+      window.dispatchEvent(
+        new CustomEvent('discord:status', { detail: { summary: activitySummary } })
+      );
+    } catch {
+      if (dotEl) dotEl.className = 'mono-status-dot is-offline';
+      if (pillEl) {
+        pillEl.textContent = '[○] offline';
+        pillEl.className = 'discord-pill';
+      }
+      if (activityEl) activityEl.textContent = '» presence unavailable';
+      window.dispatchEvent(new CustomEvent('discord:status', { detail: { summary: 'offline' } }));
+    }
+  }
+
+  fetchDiscordPresence();
+  setInterval(fetchDiscordPresence, 45000);
+</script>

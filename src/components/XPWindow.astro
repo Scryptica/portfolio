@@ -1,0 +1,295 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  taskbarLabel?: string;
+  initialOpen?: boolean;
+  statusLeft?: string;
+  statusRight?: string;
+  class?: string;
+}
+
+const {
+  id,
+  title,
+  taskbarLabel = title,
+  initialOpen = true,
+  statusLeft,
+  statusRight,
+  class: className = '',
+} = Astro.props;
+---
+
+<section
+  class={`xp-window ${className}`}
+  id={id}
+  data-window-id={id}
+  data-window-title={title}
+  data-taskbar-label={taskbarLabel}
+  data-default-open={initialOpen ? 'true' : 'false'}
+  aria-label={title}
+>
+  <header class="xp-titlebar" data-window-drag>
+    <div class="xp-title-left">
+      <span class="xp-title-icon" aria-hidden="true">
+        <slot name="icon">❖</slot>
+      </span>
+      <span class="xp-title-text">{title}</span>
+    </div>
+    <div class="xp-title-controls">
+      <button
+        type="button"
+        class="xp-ctrl-btn"
+        data-window-action="minimize"
+        aria-label={`Minimize ${title}`}
+        title="Minimize"
+      >
+        <svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true">
+          <path d="M1 6.2h6" stroke="currentColor" stroke-width="1.3" stroke-linecap="square" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        class="xp-ctrl-btn"
+        data-window-action="maximize"
+        aria-label={`Maximize ${title}`}
+        title="Maximize / Restore"
+      >
+        <svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true">
+          <rect x="1.2" y="1.4" width="5.6" height="5.2" fill="none" stroke="currentColor" stroke-width="1.2" />
+          <path d="M1.2 2.4h5.6" stroke="currentColor" stroke-width="1.1" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        class="xp-ctrl-btn xp-ctrl-close"
+        data-window-action="close"
+        aria-label={`Close ${title}`}
+        title="Close"
+      >
+        <svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true">
+          <path d="M1.6 1.6l4.8 4.8M6.4 1.6l-4.8 4.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="square" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="xp-window-body">
+    <slot />
+  </div>
+
+  {(statusLeft || statusRight) && (
+    <footer class="xp-statusbar">
+      <span class="xp-status-cell">{statusLeft ?? ''}</span>
+      {statusRight && <span class="xp-status-cell xp-status-right">{statusRight}</span>}
+    </footer>
+  )}
+</section>
+
+<style>
+  .xp-window {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--border-outer-inactive);
+    border-radius: var(--radius-xp) var(--radius-xp) 3px 3px;
+    box-shadow: var(--shadow-window-inactive);
+    overflow: hidden;
+    transition:
+      border-color 0.22s var(--ease-fluid),
+      box-shadow 0.24s var(--ease-fluid);
+    will-change: transform, opacity;
+  }
+
+  .xp-window.is-active {
+    border-color: var(--border-outer-active);
+    box-shadow: var(--shadow-window-active);
+  }
+
+  .xp-window.is-closed,
+  .xp-window.is-minimized {
+    pointer-events: none;
+  }
+
+  .xp-window.is-maximized {
+    border-radius: 4px;
+  }
+
+  .xp-titlebar {
+    height: 30px;
+    flex-shrink: 0;
+    padding: 0 7px 0 10px;
+    background: var(--xp-title-inactive-bg);
+    border-bottom: 1px solid #d0d0d0;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    transition: background 0.22s var(--ease-fluid), border-color 0.22s var(--ease-fluid);
+  }
+
+  .xp-window.is-active .xp-titlebar {
+    background: var(--xp-title-active-bg);
+    border-bottom-color: #b8b8b8;
+  }
+
+  .xp-titlebar:active {
+    cursor: grabbing;
+  }
+
+  .xp-title-left {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  .xp-title-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-secondary);
+    font-size: 12px;
+    flex-shrink: 0;
+    transition: color 0.2s;
+  }
+
+  .xp-window.is-active .xp-title-icon {
+    color: var(--ink-primary);
+  }
+
+  .xp-title-text {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }
+
+  .xp-window.is-active .xp-title-text {
+    color: var(--ink-primary);
+  }
+
+  .xp-title-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .xp-ctrl-btn {
+    width: 19px;
+    height: 18px;
+    border-radius: 3px;
+    background: var(--xp-btn-bg);
+    border: 1px solid #b0b0b0;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-secondary);
+    cursor: pointer;
+    padding: 0;
+    transition:
+      background 0.14s,
+      border-color 0.14s,
+      color 0.14s,
+      transform 0.1s;
+  }
+
+  .xp-ctrl-btn:hover {
+    background: var(--xp-btn-hover-bg);
+    border-color: #6e6e6e;
+    color: var(--ink-primary);
+  }
+
+  .xp-ctrl-btn:active {
+    background: var(--xp-btn-active-bg);
+    transform: translateY(1px);
+  }
+
+  .xp-ctrl-close:hover {
+    background: linear-gradient(180deg, #444444 0%, #242424 100%);
+    border-color: #141414;
+    color: #ffffff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  .xp-window-body {
+    padding: 16px;
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    background: #ffffff;
+  }
+
+  .xp-statusbar {
+    height: 23px;
+    flex-shrink: 0;
+    padding: 0 10px;
+    background: #f4f4f4;
+    border-top: 1px solid #dcdcdc;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-muted);
+    user-select: none;
+  }
+
+  .xp-status-cell {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .xp-status-right {
+    flex-shrink: 0;
+    color: var(--ink-subtle);
+  }
+
+  @media (max-width: 959px) {
+    .xp-window {
+      position: relative !important;
+      left: auto !important;
+      top: auto !important;
+      width: 100% !important;
+      height: auto !important;
+      transform: none !important;
+    }
+
+    .xp-window.is-closed {
+      display: none !important;
+    }
+
+    .xp-window.is-minimized .xp-window-body,
+    .xp-window.is-minimized .xp-statusbar {
+      display: none;
+    }
+
+    .xp-window.is-minimized {
+      pointer-events: auto;
+    }
+
+    .xp-titlebar {
+      cursor: default;
+    }
+
+    .xp-ctrl-btn[data-window-action='maximize'] {
+      display: none;
+    }
+  }
+</style>

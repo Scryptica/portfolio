@@ -1,0 +1,357 @@
+---
+const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
+---
+
+<div id="intro" role="button" tabindex="0" aria-label="Click to enter Scryptica's workspace">
+  <div class="intro-dialog" id="intro-dialog">
+    <div class="intro-titlebar">
+      <div class="intro-title-left">
+        <span class="intro-title-glyph" aria-hidden="true">❖</span>
+        <span class="intro-title-text">session.exe — scryptica.cc</span>
+      </div>
+      <div class="intro-controls" aria-hidden="true">
+        <span class="intro-ctrl">
+          <svg width="8" height="8" viewBox="0 0 8 8"><path d="M1 6h6" stroke="currentColor" stroke-width="1.2"/></svg>
+        </span>
+        <span class="intro-ctrl">
+          <svg width="8" height="8" viewBox="0 0 8 8"><rect x="1.2" y="1.5" width="5.6" height="5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+        </span>
+        <span class="intro-ctrl">
+          <svg width="8" height="8" viewBox="0 0 8 8"><path d="M1.5 1.5l5 5M6.5 1.5l-5 5" stroke="currentColor" stroke-width="1.2"/></svg>
+        </span>
+      </div>
+    </div>
+
+    <div class="intro-body">
+      <div class="intro-avatar-wrap">
+        <span class="corner tl" aria-hidden="true">┌</span>
+        <span class="corner tr" aria-hidden="true">┐</span>
+        <img src={GITHUB_AVATAR} alt="Scryptica" width="54" height="54" class="intro-avatar" />
+        <span class="corner bl" aria-hidden="true">└</span>
+        <span class="corner br" aria-hidden="true">┘</span>
+      </div>
+
+      <pre class="intro-ascii" id="intro-ascii" aria-label="SCRYPTICA">{` ___  ___ _ __ _   _ _ __ | |_(_) ___ __ _
+/ __|/ __| '__| | | | '_ \\| __| |/ __/ _\` |
+\\__ \\ (__| |  | |_| | |_) | |_| | (_| (_| |
+|___/\\___|_|   \\__, | .__/ \\__|_|\\___\\__,_|
+               |___/|_|                .cc`}</pre>
+
+      <div class="intro-meta">
+        <span id="intro-spinner" class="intro-spinner" aria-hidden="true">⠋</span>
+        <span id="intro-status">xp.silver // monochrome workspace ready</span>
+      </div>
+
+      <div class="intro-bar-wrap" aria-hidden="true">
+        <span class="intro-bar-text" id="intro-bar">[░░░░░░░░░░░░░░░░]</span>
+      </div>
+
+      <button type="button" class="xp-btn xp-btn-dark intro-enter-btn" id="intro-enter-btn">
+        <span>enter workspace</span>
+        <span aria-hidden="true">↵</span>
+      </button>
+
+      <p class="intro-hint">click anywhere · ambient audio enabled</p>
+    </div>
+  </div>
+</div>
+
+<style>
+  #intro {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(250, 250, 250, 0.46);
+    backdrop-filter: blur(1.5px);
+    -webkit-backdrop-filter: blur(1.5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .intro-dialog {
+    width: 100%;
+    max-width: 410px;
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid var(--border-outer-active);
+    border-radius: var(--radius-xp) var(--radius-xp) 4px 4px;
+    box-shadow: var(--shadow-window-active);
+    overflow: hidden;
+    animation: intro-hover-float 4.2s ease-in-out infinite;
+  }
+
+  @keyframes intro-hover-float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+  }
+
+  .intro-titlebar {
+    height: 30px;
+    padding: 0 8px 0 10px;
+    background: var(--xp-title-active-bg);
+    border-bottom: 1px solid #bdbdbd;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+
+  .intro-title-left {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .intro-title-glyph {
+    font-size: 11px;
+    color: var(--ink-primary);
+  }
+
+  .intro-title-text {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-primary);
+    letter-spacing: 0.01em;
+  }
+
+  .intro-controls {
+    display: flex;
+    gap: 4px;
+  }
+
+  .intro-ctrl {
+    width: 19px;
+    height: 18px;
+    border-radius: 3px;
+    background: var(--xp-btn-bg);
+    border: 1px solid #a8a8a8;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-secondary);
+  }
+
+  .intro-body {
+    padding: 26px 24px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    text-align: center;
+  }
+
+  .intro-avatar-wrap {
+    position: relative;
+    padding: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .intro-avatar {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid #b8b8b8;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    filter: grayscale(100%) contrast(1.04);
+  }
+
+  .corner {
+    position: absolute;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1;
+    color: var(--ink-subtle);
+    user-select: none;
+  }
+  .corner.tl { top: 0; left: 0; }
+  .corner.tr { top: 0; right: 0; }
+  .corner.bl { bottom: 0; left: 0; }
+  .corner.br { bottom: 0; right: 0; }
+
+  .intro-ascii {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--ink-primary);
+    letter-spacing: 0.015em;
+    text-align: left;
+    user-select: none;
+    margin: 2px 0;
+  }
+
+  @media (max-width: 440px) {
+    .intro-ascii {
+      font-size: 7.5px;
+    }
+  }
+
+  .intro-meta {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--ink-secondary);
+  }
+
+  .intro-spinner {
+    color: var(--ink-primary);
+    width: 10px;
+    text-align: center;
+  }
+
+  .intro-bar-wrap {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-muted);
+    letter-spacing: 0.06em;
+  }
+
+  .intro-enter-btn {
+    margin-top: 2px;
+    padding: 7px 18px;
+    font-size: 11.5px;
+    letter-spacing: 0.03em;
+  }
+
+  .intro-hint {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-subtle);
+    letter-spacing: 0.04em;
+    animation: hint-breathe 2.6s ease-in-out infinite;
+  }
+
+  @keyframes hint-breathe {
+    0%, 100% { opacity: 0.9; }
+    50% { opacity: 0.4; }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { scrambleText } from '../scripts/ascii-scramble';
+
+  const intro = document.getElementById('intro') as HTMLElement | null;
+  const dialog = document.getElementById('intro-dialog') as HTMLElement | null;
+  const asciiEl = document.getElementById('intro-ascii') as HTMLElement | null;
+  const spinnerEl = document.getElementById('intro-spinner') as HTMLElement | null;
+  const barEl = document.getElementById('intro-bar') as HTMLElement | null;
+  const statusEl = document.getElementById('intro-status') as HTMLElement | null;
+
+  const FRAMES = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
+  let frameIdx = 0;
+  let barProgress = 0;
+  let spinnerTimer: ReturnType<typeof setInterval> | null = null;
+  let dismissed = false;
+
+  // Fluid ASCII decode reveal of the wordmark
+  if (asciiEl) {
+    const rawAscii = asciiEl.textContent || '';
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduced) {
+      const glyphs = ' .:-=+*';
+      const start = performance.now();
+      const duration = 760;
+      const animateAscii = (now: number) => {
+        const p = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
+        let out = '';
+        for (let i = 0; i < rawAscii.length; i++) {
+          const ch = rawAscii[i];
+          if (ch === '\n' || ch === ' ') {
+            out += ch;
+          } else if (i / rawAscii.length < eased) {
+            out += ch;
+          } else {
+            out += glyphs[(i + Math.floor(now / 36)) % glyphs.length];
+          }
+        }
+        asciiEl.textContent = out;
+        if (p < 1) requestAnimationFrame(animateAscii);
+        else asciiEl.textContent = rawAscii;
+      };
+      requestAnimationFrame(animateAscii);
+    }
+  }
+
+  if (statusEl) {
+    scrambleText(statusEl, 'xp.silver // monochrome workspace ready', { duration: 640, delay: 120 });
+  }
+
+  // Subtle ASCII spinner + progress bar fill
+  spinnerTimer = setInterval(() => {
+    frameIdx = (frameIdx + 1) % FRAMES.length;
+    if (spinnerEl) spinnerEl.textContent = FRAMES[frameIdx];
+    if (barEl) {
+      barProgress = Math.min(16, barProgress + 1);
+      const filled = '▓'.repeat(barProgress);
+      const empty = '░'.repeat(16 - barProgress);
+      barEl.textContent = `[${filled}${empty}]`;
+    }
+  }, 75);
+
+  function dismissIntro() {
+    if (dismissed || !intro) return;
+    dismissed = true;
+    if (spinnerTimer) clearInterval(spinnerTimer);
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
+      intro.style.display = 'none';
+      document.dispatchEvent(new Event('profile:enter'));
+      return;
+    }
+
+    const tl = gsap.timeline({
+      onComplete: () => {
+        intro.style.display = 'none';
+      },
+    });
+
+    if (dialog) {
+      dialog.style.animation = 'none';
+      tl.to(
+        dialog,
+        {
+          y: -18,
+          scale: 0.96,
+          opacity: 0,
+          duration: 0.36,
+          ease: 'power3.in',
+        },
+        0
+      );
+    }
+
+    tl.to(
+      intro,
+      {
+        autoAlpha: 0,
+        duration: 0.44,
+        ease: 'power2.inOut',
+      },
+      0.06
+    );
+
+    // Fire profile:enter immediately inside user gesture so Web Audio unlocks reliably
+    document.dispatchEvent(new Event('profile:enter'));
+  }
+
+  intro?.addEventListener('click', dismissIntro);
+  intro?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      dismissIntro();
+    }
+  });
+</script>
