@@ -49,6 +49,19 @@ if (fs.existsSync(musicDir)) {
       </div>
     </div>
 
+    <!-- About -->
+    <div class="about-box old-inset" data-reveal>
+      <p>
+        I build web projects, backend services, and custom tooling from scratch, mostly working
+        across Luau and systems internals. I care about online privacy, clean design, and keeping
+        things simple and fast.
+      </p>
+      <p>
+        In my free time I enjoy reverse engineering, analyzing bytecode, and deobfuscating code to
+        see how it works under the hood.
+      </p>
+    </div>
+
     <!-- Links -->
     <div class="links-row" data-reveal>
       <a
@@ -131,7 +144,7 @@ if (fs.existsSync(musicDir)) {
 <style>
   .profile-card {
     width: 100%;
-    max-width: 420px;
+    max-width: 444px;
     background: rgba(255, 255, 255, 0.97);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
@@ -252,6 +265,19 @@ if (fs.existsSync(musicDir)) {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+
+  .about-box {
+    padding: 11px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .about-box p {
+    font-size: 12px;
+    line-height: 1.62;
+    color: var(--ink-secondary);
   }
 
   .links-row {
