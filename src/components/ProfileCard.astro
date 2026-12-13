@@ -22,11 +22,13 @@ if (fs.existsSync(musicDir)) {
   <!-- Minimal Old-Web Header Strip -->
   <header class="card-bar">
     <span class="card-bar-left">
-      <span id="ascii-spinner" aria-hidden="true">⠋</span>
+      <span id="ascii-spinner" aria-hidden="true">❄</span>
       <span>scryptica.cc</span>
     </span>
     <span class="card-bar-right" id="discord-badge">[○] offline</span>
   </header>
+
+  <div class="winter-garland" aria-hidden="true">· ❄ · * · ✦ · * · ❄ · * · ✦ · * · ❄ ·</div>
 
   <div class="card-body">
     <!-- Identity -->
@@ -137,6 +139,8 @@ if (fs.existsSync(musicDir)) {
       <span>madrid <strong id="spain-time">--:--</strong></span>
       <span aria-hidden="true">·</span>
       <span>visitors <strong id="visitor-count">-</strong></span>
+      <span aria-hidden="true">·</span>
+      <button type="button" class="snow-toggle" id="snow-toggle" title="Toggle snow">❄ on</button>
     </footer>
   </div>
 </article>
@@ -179,6 +183,21 @@ if (fs.existsSync(musicDir)) {
   .card-bar-right {
     font-size: 10px;
     opacity: 0.92;
+  }
+
+  .winter-garland {
+    padding: 4px 10px;
+    background: linear-gradient(180deg, #f3f6ff 0%, #ffffff 100%);
+    border-bottom: 1px dashed #d6dcf0;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    color: var(--accent-blue);
+    opacity: 0.6;
+    text-align: center;
+    user-select: none;
+    white-space: nowrap;
+    overflow: hidden;
   }
 
   .card-body {
@@ -488,6 +507,24 @@ if (fs.existsSync(musicDir)) {
     font-weight: 500;
   }
 
+  .snow-toggle {
+    appearance: none;
+    border: none;
+    background: transparent;
+    padding: 0;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--accent-blue);
+    cursor: pointer;
+    opacity: 0.85;
+    transition: opacity 0.15s;
+  }
+
+  .snow-toggle:hover {
+    opacity: 1;
+    text-decoration: underline;
+  }
+
   @media (max-width: 440px) {
     .card-body {
       padding: 16px;
@@ -506,14 +543,22 @@ if (fs.existsSync(musicDir)) {
 </style>
 
 <script>
-  // --- ASCII Spinner & Wave Divider ---
+  // --- ASCII Winter Spinner & Wave Divider ---
   const spinnerEl = document.getElementById('ascii-spinner');
   const waveEl = document.getElementById('ascii-wave');
-  const FRAMES = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
-  const WAVES = ['·', ':', '-', '~', '='];
+  const snowToggle = document.getElementById('snow-toggle');
+  const FRAMES = ['❄', '✳', '✦', '·', '✦', '✳'];
+  const WAVES = ['·', '*', '~', '❄', '~'];
   let fIdx = 0;
   let wTick = 0;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  snowToggle?.addEventListener('click', () => {
+    window.dispatchEvent(new Event('snow:toggle'));
+  });
+  window.addEventListener('snow:state', ((e: CustomEvent<{ enabled: boolean }>) => {
+    if (snowToggle) snowToggle.textContent = e.detail?.enabled ? '❄ on' : '❄ off';
+  }) as EventListener);
 
   if (!reducedMotion) {
     setInterval(() => {
@@ -521,16 +566,17 @@ if (fs.existsSync(musicDir)) {
       if (spinnerEl) spinnerEl.textContent = FRAMES[fIdx];
 
       if (waveEl) {
-        wTick += 0.3;
+        wTick += 0.28;
         const left: string[] = [];
         for (let i = 0; i < 4; i++) {
           const s = Math.sin(wTick - i * 0.75) * 0.5 + 0.5;
           left.push(WAVES[Math.min(WAVES.length - 1, Math.floor(s * WAVES.length))]);
         }
         const right = [...left].reverse();
-        waveEl.textContent = `${left.join(' ')} ☆ ${right.join(' ')}`;
+        const center = Math.sin(wTick * 0.45) > 0 ? '❄' : '☆';
+        waveEl.textContent = `${left.join(' ')} ${center} ${right.join(' ')}`;
       }
-    }, 130);
+    }, 200);
   }
 
   // --- Copy Discord ID ---

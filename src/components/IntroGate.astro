@@ -4,6 +4,7 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
 
 <div id="intro" role="button" tabindex="0" aria-label="Click to enter">
   <div class="intro-box" id="intro-box">
+    <div class="intro-snow-line" aria-hidden="true">· ❄ · * · ☆ · * · ❄ ·</div>
     <img src={GITHUB_AVATAR} alt="Scryptica" width="56" height="56" class="intro-avatar" />
 
     <pre class="intro-ascii" id="intro-ascii" aria-label="scryptica">{` ___  ___ _ __ _   _ _ __ | |_(_) ___ __ _
@@ -47,6 +48,15 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
     align-items: center;
     gap: 16px;
     text-align: center;
+  }
+
+  .intro-snow-line {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--accent-blue);
+    opacity: 0.65;
+    user-select: none;
   }
 
   .intro-avatar {
