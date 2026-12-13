@@ -7,11 +7,9 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
 
 <XPWindow
   id="win-discord"
-  title="discord.lnk"
-  taskbarLabel="discord.lnk"
+  title="discord"
+  taskbarLabel="discord"
   initialOpen={true}
-  statusLeft="lanyard.rest"
-  statusRight="id: 1339...1938"
 >
   <Icon slot="icon" name="mdi:discord" size={13} />
 
@@ -63,8 +61,7 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
     height: 48px;
     border-radius: 50%;
     object-fit: cover;
-    border: 1px solid #b4b4b4;
-    filter: grayscale(100%) contrast(1.05);
+    border: 1px solid #9fa4b2;
     display: block;
   }
 
@@ -136,8 +133,8 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
   }
 
   .discord-pill.is-online {
-    background: #181818;
-    border-color: #181818;
+    background: var(--accent-blue);
+    border-color: var(--accent-blue);
     color: #ffffff;
   }
 
@@ -217,11 +214,11 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
           activityEl.textContent = `» ${custom.state}`;
           activitySummary = custom.state;
         } else if (playing?.name) {
-          activityEl.textContent = `» ${playing.name}${playing.details ? ` — ${playing.details}` : ''}`;
+          activityEl.textContent = `» ${playing.name}${playing.details ? ` / ${playing.details}` : ''}`;
           activitySummary = playing.name;
         } else {
           activityEl.textContent =
-            statusKey === 'offline' ? '» away from keyboard' : '» idle in workspace';
+            statusKey === 'offline' ? '» offline' : '» idle';
         }
       }
 

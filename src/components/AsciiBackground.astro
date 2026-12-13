@@ -133,8 +133,8 @@
             const ch = CHARS[idx];
             if (ch === ' ') continue;
 
-            const alpha = (0.1 + norm * 0.28).toFixed(3);
-            ctx.fillStyle = `rgba(22, 22, 22, ${alpha})`;
+            const alpha = (0.08 + norm * 0.22).toFixed(3);
+            ctx.fillStyle = `rgba(11, 51, 181, ${alpha})`;
             ctx.fillText(ch, x, y);
           }
         }

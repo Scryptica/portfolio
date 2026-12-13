@@ -28,8 +28,7 @@ if (fs.existsSync(musicDir)) {
 
   <div class="term-shell xp-inset" id="term-shell" data-tracks={JSON.stringify(trackNames)}>
     <div class="term-output" id="term-output" aria-live="polite">
-      <div class="term-line muted">Microsoft Windows XP [Version 5.1.2600 · Silver Mono]</div>
-      <div class="term-line muted">scryptica.cc interactive ascii shell — type 'help' to list commands.</div>
+      <div class="term-line muted">scryptica.cc shell (type 'help')</div>
       <div class="term-line">&nbsp;</div>
     </div>
 
@@ -151,17 +150,10 @@ if (fs.existsSync(musicDir)) {
 
     switch (cmd) {
       case 'help':
-        appendLine('available commands:', 'muted');
-        appendLine('  whoami    — identity summary');
-        appendLine('  neofetch  — monochrome system specs');
-        appendLine('  tracks    — list cd_player playlist');
-        appendLine('  ascii     — render cybersigil emblem');
-        appendLine('  links     — github & discord contact');
-        appendLine('  date      — current madrid time');
-        appendLine('  clear     — clear terminal output');
+        appendLine('commands: whoami, tracks, links, date, clear', 'muted');
         break;
       case 'whoami':
-        appendLine('scryptica — web & backend dev, luau internals, reverse engineering & deobfuscation');
+        appendLine('scryptica / privacy enthusiast & developer.');
         break;
       case 'neofetch':
         appendLine('  +-------------+   scryptica@scryptica.cc');

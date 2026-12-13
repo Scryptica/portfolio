@@ -7,110 +7,61 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
 
 <XPWindow
   id="win-profile"
-  title="about_me.txt — Scryptica"
-  taskbarLabel="about_me.txt"
+  title="about.txt"
+  taskbarLabel="about.txt"
   initialOpen={true}
-  statusLeft={'C:\\Users\\Scryptica\\about_me.txt'}
-  statusRight="UTF-8 · MONO"
 >
   <Icon slot="icon" name="mdi:file-document-outline" size={13} />
 
   <div class="profile-wrap">
-    <!-- XP Silver Address / Path Bar -->
-    <div class="path-bar xp-inset" data-animate>
-      <span class="path-spinner" id="profile-spinner" aria-hidden="true">⠋</span>
-      <span class="path-text">C:\Users\Scryptica\about_me.txt</span>
-      <span class="path-tag">[ro]</span>
-    </div>
-
-    <!-- Hero Identity -->
     <div class="hero-row">
-      <div class="avatar-frame" data-animate>
-        <span class="bracket tl" aria-hidden="true">┌</span>
-        <span class="bracket tr" aria-hidden="true">┐</span>
-        <img
-          src={GITHUB_AVATAR}
-          alt="Scryptica's GitHub profile picture"
-          width="74"
-          height="74"
-          class="hero-avatar"
-        />
-        <span class="bracket bl" aria-hidden="true">└</span>
-        <span class="bracket br" aria-hidden="true">┘</span>
-      </div>
+      <img
+        src={GITHUB_AVATAR}
+        alt="Scryptica"
+        width="72"
+        height="72"
+        class="hero-avatar"
+      />
 
       <div class="hero-top">
-        <div class="hero-heading" data-animate>
+        <div class="hero-heading">
           <h1 id="hero-name">scryptica</h1>
           <span class="hero-sigil" aria-hidden="true">☆</span>
-          <span class="hero-badge">.cc</span>
         </div>
-        <p class="hero-subtitle" id="hero-subtitle" data-animate>
-          welcome to my corner of the internet
-        </p>
-      </div>
-
-      <div class="hero-actions" data-animate>
-        <a
-          href="https://github.com/Scryptica"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="xp-btn xp-btn-dark"
-        >
-          <Icon name="mdi:github" size={13} />
-          <span>github</span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-
-        <button type="button" class="xp-btn" id="copy-discord-btn">
-          <Icon name="mdi:content-copy" size={12} />
-          <span id="copy-discord-label">discord id</span>
-        </button>
-
-        <button type="button" class="xp-btn" data-open-window="win-terminal">
-          <span class="cmd-glyph" aria-hidden="true">&gt;_</span>
-          <span>cmd</span>
-        </button>
+        <p class="hero-bio">Privacy enthusiast &amp; developer.</p>
       </div>
     </div>
 
-    <!-- Living Minimalist ASCII Wave Ribbon -->
-    <div class="ascii-wave-strip" data-animate aria-hidden="true">
-      <span class="ascii-wave-line" id="profile-ascii-wave">· · ─ ─ ~ ✦ ~ ─ ─ · ·</span>
+    <div class="ascii-wave-strip" aria-hidden="true">
+      <span class="ascii-wave-line" id="profile-ascii-wave">· : ~ ☆ ~ : ·</span>
     </div>
 
-    <!-- Bio Document -->
-    <article class="bio-box xp-inset" data-animate>
-      <p>
-        I'm <strong>Scryptica</strong> — building web interfaces and backend services from
-        scratch, mostly working across <span class="cc-highlight">Luau</span>, scripting
-        internals, and systems design.
-      </p>
-      <p>
-        When I'm not shipping something new, I'm usually tearing things apart:
-        <strong>reverse engineering</strong>, bytecode analysis, and deobfuscating whatever
-        catches my interest.
-      </p>
-    </article>
+    <div class="hero-actions">
+      <a
+        href="https://github.com/Scryptica"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="xp-btn xp-btn-dark"
+      >
+        <Icon name="mdi:github" size={13} />
+        <span>github</span>
+      </a>
 
-    <!-- Minimalist "Currently" Metadata Grid -->
-    <div class="currently-grid" data-animate>
-      <div class="meta-item">
-        <span class="meta-key">madrid</span>
-        <span class="meta-val" id="spain-time">--:--:--</span>
-      </div>
-      <div class="meta-item">
-        <span class="meta-key">visitors</span>
-        <span class="meta-val" id="visitor-count">—</span>
-      </div>
-      <div class="meta-item">
-        <span class="meta-key">status</span>
-        <span class="meta-val" id="profile-live-status">syncing...</span>
-      </div>
-      <div class="meta-item">
-        <span class="meta-key">theme</span>
-        <span class="meta-val">xp.silver // mono</span>
-      </div>
+      <button type="button" class="xp-btn" id="copy-discord-btn">
+        <Icon name="mdi:content-copy" size={12} />
+        <span id="copy-discord-label">discord</span>
+      </button>
+
+      <button type="button" class="xp-btn" data-open-window="win-terminal">
+        <span class="cmd-glyph" aria-hidden="true">&gt;_</span>
+        <span>cmd</span>
+      </button>
+    </div>
+
+    <div class="profile-foot">
+      <span>madrid <strong id="spain-time">--:--</strong></span>
+      <span aria-hidden="true">·</span>
+      <span>visitors <strong id="visitor-count">-</strong></span>
     </div>
   </div>
 </XPWindow>
@@ -119,163 +70,57 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
   .profile-wrap {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-  }
-
-  .path-bar {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 5px 9px;
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    color: var(--ink-secondary);
-  }
-
-  .path-spinner {
-    color: var(--ink-primary);
-    width: 10px;
-    flex-shrink: 0;
-  }
-
-  .path-text {
-    flex: 1;
-    min-width: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .path-tag {
-    color: var(--ink-subtle);
-    font-size: 9.5px;
-    flex-shrink: 0;
+    gap: 13px;
   }
 
   .hero-row {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-rows: auto auto;
-    column-gap: 16px;
-    row-gap: 10px;
+    display: flex;
     align-items: center;
-    padding-top: 2px;
-  }
-
-  .avatar-frame {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-    position: relative;
-    padding: 5px;
-    flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    gap: 14px;
   }
 
   .hero-avatar {
-    width: 74px;
-    height: 74px;
+    width: 72px;
+    height: 72px;
     border-radius: 50%;
     object-fit: cover;
-    border: 1px solid #b0b0b0;
-    box-shadow:
-      0 0 0 3px #f6f6f6,
-      0 4px 12px rgba(0, 0, 0, 0.08);
-    filter: grayscale(100%) contrast(1.04);
-    transition: transform 0.35s var(--ease-fluid), box-shadow 0.35s var(--ease-fluid);
+    border: 1px solid #9fa4b2;
+    box-shadow: 0 2px 8px rgba(11, 51, 181, 0.1);
+    flex-shrink: 0;
   }
-
-  .avatar-frame:hover .hero-avatar {
-    transform: scale(1.04);
-    box-shadow:
-      0 0 0 3px #ececec,
-      0 6px 16px rgba(0, 0, 0, 0.12);
-  }
-
-  .bracket {
-    position: absolute;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    line-height: 1;
-    color: var(--ink-subtle);
-    user-select: none;
-    transition: color 0.2s;
-  }
-  .avatar-frame:hover .bracket {
-    color: var(--ink-primary);
-  }
-  .bracket.tl { top: 0; left: 0; }
-  .bracket.tr { top: 0; right: 0; }
-  .bracket.bl { bottom: 0; left: 0; }
-  .bracket.br { bottom: 0; right: 0; }
 
   .hero-top {
-    grid-column: 2;
-    grid-row: 1;
+    flex: 1;
     min-width: 0;
   }
 
   .hero-heading {
     display: flex;
     align-items: baseline;
-    gap: 7px;
-    flex-wrap: wrap;
+    gap: 6px;
   }
 
   h1 {
     font-family: var(--font-mono);
-    font-size: 21px;
+    font-size: 20px;
     font-weight: 600;
     letter-spacing: -0.02em;
     color: var(--ink-primary);
-    line-height: 1.15;
+    line-height: 1.2;
   }
 
   .hero-sigil {
-    font-size: 16px;
-    color: var(--ink-secondary);
+    font-size: 15px;
+    color: var(--accent-blue);
     line-height: 1;
   }
 
-  .hero-badge {
+  .hero-bio {
+    margin-top: 4px;
     font-family: var(--font-mono);
-    font-size: 10px;
-    font-weight: 500;
+    font-size: 12px;
     color: var(--ink-secondary);
-    background: #efefef;
-    border: 1px solid #d2d2d2;
-    border-radius: 2px;
-    padding: 1px 5px;
-    vertical-align: middle;
-  }
-
-  .hero-subtitle {
-    margin-top: 3px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--ink-muted);
-    letter-spacing: 0.01em;
-  }
-
-  .hero-actions {
-    grid-column: 2;
-    grid-row: 2;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .hero-actions .xp-btn {
-    padding: 5px 9px;
-    font-size: 10.5px;
-  }
-
-  .arrow,
-  .cmd-glyph {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    opacity: 0.85;
+    line-height: 1.5;
   }
 
   .ascii-wave-strip {
@@ -283,7 +128,6 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
     align-items: center;
     justify-content: center;
     gap: 10px;
-    margin: 2px 0;
     user-select: none;
   }
 
@@ -292,7 +136,7 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
     content: '';
     flex: 1;
     height: 1px;
-    background: linear-gradient(90deg, transparent, #dcdcdc, transparent);
+    background: linear-gradient(90deg, transparent, #d4d7e2, transparent);
   }
 
   .ascii-wave-line {
@@ -303,184 +147,75 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
     white-space: nowrap;
   }
 
-  .bio-box {
-    padding: 12px 14px;
-    background: #fafafa;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .bio-box p {
-    font-size: 12.5px;
-    line-height: 1.66;
-    color: var(--ink-secondary);
-  }
-
-  .bio-box strong {
-    color: var(--ink-primary);
-    font-weight: 600;
-  }
-
-  .cc-highlight {
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    font-weight: 600;
-    color: var(--ink-primary);
-    background: #eaeaea;
-    border: 1px solid #d2d2d2;
-    border-radius: 2px;
-    padding: 0 4px;
-    white-space: nowrap;
-  }
-
-  .currently-grid {
+  .hero-actions {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px 10px;
-    padding-top: 2px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
   }
 
-  .meta-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 5px 8px;
-    background: #f7f7f7;
-    border: 1px solid #e2e2e2;
-    border-radius: 2px;
+  .hero-actions .xp-btn {
+    width: 100%;
+    min-height: 30px;
+    font-size: 11px;
+  }
+
+  .cmd-glyph {
     font-family: var(--font-mono);
     font-size: 10.5px;
   }
 
-  .meta-key {
+  .profile-foot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #eaecf2;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
     color: var(--ink-muted);
-    flex-shrink: 0;
   }
 
-  .meta-val {
+  .profile-foot strong {
     color: var(--ink-primary);
     font-weight: 500;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    text-align: right;
   }
 
-  /* Compact, balanced mobile polish */
   @media (max-width: 560px) {
-    .profile-wrap {
-      gap: 10px;
-    }
-
-    .hero-row {
-      column-gap: 12px;
-      row-gap: 10px;
-    }
-
-    .avatar-frame {
-      grid-row: 1;
-    }
-
     .hero-avatar {
-      width: 56px;
-      height: 56px;
+      width: 58px;
+      height: 58px;
     }
 
     h1 {
       font-size: 18px;
     }
 
-    .hero-subtitle {
-      font-size: 10.5px;
-    }
-
-    .hero-actions {
-      grid-column: 1 / -1;
-      grid-row: 2;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-    }
-
-    .hero-actions .xp-btn {
-      width: 100%;
-      padding: 6px 6px;
-      font-size: 10px;
-      min-height: 32px;
-    }
-
-    .bio-box {
-      padding: 10px 12px;
-    }
-
-    .bio-box p {
-      font-size: 12px;
-      line-height: 1.6;
-    }
-
-    .currently-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 5px 6px;
-    }
-
-    .meta-item {
-      padding: 5px 7px;
-      font-size: 9.5px;
-      gap: 4px;
+    .hero-bio {
+      font-size: 11.5px;
     }
   }
 </style>
 
 <script>
-  import { scrambleText } from '../scripts/ascii-scramble';
-
-  // Braille spinner in path bar + live gently rippling ASCII wave ribbon
-  const spinnerEl = document.getElementById('profile-spinner');
   const waveEl = document.getElementById('profile-ascii-wave');
-  const FRAMES = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
-  const WAVE_GLYPHS = ['·', ':', '-', '~', '=', '─'];
-  let idx = 0;
+  const WAVES = ['·', ':', '-', '~', '='];
   let waveTick = 0;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (!reducedMotion) {
+  if (waveEl && !reducedMotion) {
     setInterval(() => {
-      idx = (idx + 1) % FRAMES.length;
-      if (spinnerEl) spinnerEl.textContent = FRAMES[idx];
-
-      if (waveEl) {
-        waveTick += 0.32;
-        const half = 6;
-        const left: string[] = [];
-        for (let i = 0; i < half; i++) {
-          const s = Math.sin(waveTick - i * 0.72) * 0.5 + 0.5;
-          const g = WAVE_GLYPHS[Math.min(WAVE_GLYPHS.length - 1, Math.floor(s * WAVE_GLYPHS.length))];
-          left.push(g);
-        }
-        const right = [...left].reverse();
-        const center = Math.sin(waveTick * 0.5) > 0 ? '☆' : '✦';
-        waveEl.textContent = `${left.join(' ')} ${center} ${right.join(' ')}`;
+      waveTick += 0.3;
+      const left: string[] = [];
+      for (let i = 0; i < 4; i++) {
+        const s = Math.sin(waveTick - i * 0.75) * 0.5 + 0.5;
+        left.push(WAVES[Math.min(WAVES.length - 1, Math.floor(s * WAVES.length))]);
       }
-    }, 120);
+      const right = [...left].reverse();
+      waveEl.textContent = `${left.join(' ')} ☆ ${right.join(' ')}`;
+    }, 140);
   }
 
-  // Trigger fluid ASCII reveal on workspace entrance
-  document.addEventListener(
-    'profile:enter',
-    () => {
-      const heroName = document.getElementById('hero-name');
-      const heroSub = document.getElementById('hero-subtitle');
-      if (heroName) scrambleText(heroName, 'scryptica', { duration: 480, delay: 160 });
-      if (heroSub) {
-        scrambleText(heroSub, 'welcome to my corner of the internet', { duration: 640, delay: 240 });
-      }
-    },
-    { once: true }
-  );
-
-  // Copy Discord ID button
   const copyBtn = document.getElementById('copy-discord-btn');
   const copyLabel = document.getElementById('copy-discord-label');
   let copyTimeout: ReturnType<typeof setTimeout> | null = null;
@@ -488,23 +223,21 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
   copyBtn?.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText('1339294952202571938');
-      if (copyLabel) scrambleText(copyLabel, 'copied ✓', { duration: 220 });
+      if (copyLabel) copyLabel.textContent = 'copied';
     } catch {
       if (copyLabel) copyLabel.textContent = '1339294952202571938';
     }
     if (copyTimeout) clearTimeout(copyTimeout);
     copyTimeout = setTimeout(() => {
-      if (copyLabel) scrambleText(copyLabel, 'discord id', { duration: 240 });
-    }, 1800);
+      if (copyLabel) copyLabel.textContent = 'discord';
+    }, 1600);
   });
 
-  // Live Madrid clock
   function updateSpainTime() {
     const formatted = new Date().toLocaleTimeString('es-ES', {
       timeZone: 'Europe/Madrid',
       hour: '2-digit',
       minute: '2-digit',
-      second: '2-digit',
     });
     const el = document.getElementById('spain-time');
     if (el) el.textContent = formatted;
@@ -512,7 +245,6 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
   updateSpainTime();
   setInterval(updateSpainTime, 1000);
 
-  // Live visitor counter API
   async function trackVisitor() {
     try {
       const res = await fetch('https://api.scryptica.cc/visitors', {
@@ -526,17 +258,7 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
         if (el) el.textContent = formatted;
         window.dispatchEvent(new CustomEvent('visitors:update', { detail: { count: formatted } }));
       }
-    } catch {
-      // Non-critical — keep dash
-    }
+    } catch {}
   }
   trackVisitor();
-
-  // Sync short status from DiscordWindow Lanyard fetch
-  window.addEventListener('discord:status', ((e: CustomEvent<{ summary: string }>) => {
-    const el = document.getElementById('profile-live-status');
-    if (el && e.detail?.summary) {
-      el.textContent = e.detail.summary;
-    }
-  }) as EventListener);
 </script>
