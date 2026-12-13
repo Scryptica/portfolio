@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import AsciiBackground from '../components/AsciiBackground.astro';
 import IntroGate from '../components/IntroGate.astro';
 import ProfileCard from '../components/ProfileCard.astro';
+import ProjectsCard from '../components/ProjectsCard.astro';
 ---
 
 <Layout title="Scryptica ☆">
@@ -10,7 +11,10 @@ import ProfileCard from '../components/ProfileCard.astro';
   <IntroGate />
 
   <main class="page-center">
-    <ProfileCard />
+    <div class="cards-layout">
+      <ProfileCard />
+      <ProjectsCard />
+    </div>
   </main>
 </Layout>
 
@@ -26,32 +30,55 @@ import ProfileCard from '../components/ProfileCard.astro';
     justify-content: center;
     padding: 24px 16px;
   }
+
+  .cards-layout {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 18px;
+  }
+
+  @media (max-width: 819px) {
+    .cards-layout {
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+  }
 </style>
 
 <script>
   import { gsap } from 'gsap';
 
-  const card = document.getElementById('profile-card');
+  const cards = [
+    document.getElementById('profile-card'),
+    document.getElementById('projects-card'),
+  ].filter(Boolean);
   const items = document.querySelectorAll('[data-reveal]');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (!reducedMotion && card) {
-    gsap.set(card, { opacity: 0, y: 18, scale: 0.98 });
+  if (!reducedMotion && cards.length) {
+    gsap.set(cards, { opacity: 0, y: 18, scale: 0.98 });
     gsap.set(items, { opacity: 0, y: 8 });
   }
 
   document.addEventListener(
     'profile:enter',
     () => {
-      if (reducedMotion || !card) {
-        if (card) gsap.set(card, { opacity: 1, y: 0, scale: 1 });
+      if (reducedMotion || !cards.length) {
+        gsap.set(cards, { opacity: 1, y: 0, scale: 1 });
         gsap.set(items, { opacity: 1, y: 0 });
         return;
       }
 
       const tl = gsap.timeline();
-      tl.to(card, { opacity: 1, y: 0, scale: 1, duration: 0.48, ease: 'power3.out' }, 0.06);
-      tl.to(items, { opacity: 1, y: 0, duration: 0.36, stagger: 0.06, ease: 'power2.out' }, 0.18);
+      tl.to(
+        cards,
+        { opacity: 1, y: 0, scale: 1, duration: 0.48, stagger: 0.09, ease: 'power3.out' },
+        0.06
+      );
+      tl.to(items, { opacity: 1, y: 0, duration: 0.34, stagger: 0.05, ease: 'power2.out' }, 0.18);
     },
     { once: true }
   );
