@@ -1,0 +1,816 @@
+---
+import { Icon } from 'astro-icon/components';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
+
+const musicDir = path.join(process.cwd(), 'public', 'music');
+const extensions = ['.mp3', '.ogg', '.wav', '.m4a', '.flac'];
+let trackList: string[] = [];
+
+if (fs.existsSync(musicDir)) {
+  trackList = fs
+    .readdirSync(musicDir)
+    .filter((f) => extensions.includes(path.extname(f).toLowerCase()))
+    .sort()
+    .map((f) => `/music/${f}`);
+}
+---
+
+<article class="profile-card" id="profile-card">
+  <!-- Minimal Old-Web Header Strip -->
+  <header class="card-bar">
+    <span class="card-bar-left">
+      <span id="ascii-spinner" aria-hidden="true">⠋</span>
+      <span>scryptica.cc</span>
+    </span>
+    <span class="card-bar-right" id="discord-badge">[○] offline</span>
+  </header>
+
+  <div class="card-body">
+    <!-- Identity -->
+    <div class="identity" data-reveal>
+      <div class="avatar-wrap">
+        <span class="corner tl" aria-hidden="true">┌</span>
+        <span class="corner tr" aria-hidden="true">┐</span>
+        <img src={GITHUB_AVATAR} alt="Scryptica" width="72" height="72" class="avatar" />
+        <span class="corner bl" aria-hidden="true">└</span>
+        <span class="corner br" aria-hidden="true">┘</span>
+      </div>
+
+      <div class="identity-text">
+        <div class="name-row">
+          <h1>scryptica</h1>
+          <span class="star" aria-hidden="true">☆</span>
+        </div>
+        <p class="bio">Privacy enthusiast &amp; developer.</p>
+        <p class="presence-line" id="discord-activity" hidden></p>
+      </div>
+    </div>
+
+    <!-- Links -->
+    <div class="links-row" data-reveal>
+      <a
+        href="https://github.com/Scryptica"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="old-btn old-btn-primary"
+      >
+        <Icon name="mdi:github" size={14} />
+        <span>github</span>
+      </a>
+
+      <button type="button" class="old-btn" id="copy-discord-btn">
+        <Icon name="mdi:discord" size={14} />
+        <span id="copy-discord-label">discord</span>
+      </button>
+    </div>
+
+    <!-- Living ASCII Divider -->
+    <div class="ascii-divider" data-reveal aria-hidden="true">
+      <span id="ascii-wave">· : ~ ☆ ~ : ·</span>
+    </div>
+
+    <!-- Compact Inline ASCII Music Player -->
+    <section class="music-box" data-reveal data-tracks={JSON.stringify(trackList)} aria-label="Music player">
+      <div class="lcd old-inset">
+        <div class="lcd-top">
+          <span class="disc" id="ascii-disc" aria-hidden="true">[○]</span>
+          <span class="track-name" id="now-playing">Loading...</span>
+        </div>
+        <div class="eq" id="ascii-eq" aria-hidden="true">························</div>
+      </div>
+
+      <div class="progress-row">
+        <span class="time" id="current-time">0:00</span>
+        <div class="progress-bar old-inset" id="progress-bar" role="slider" aria-label="Track progress" tabindex="0">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <span class="time" id="duration">0:00</span>
+      </div>
+
+      <div class="controls-row">
+        <div class="transport">
+          <button type="button" class="old-btn icon-btn" id="prev-btn" aria-label="Previous track">
+            <Icon name="mdi:skip-previous" size={14} />
+          </button>
+          <button type="button" class="old-btn old-btn-primary play-btn" id="play-btn" aria-label="Play or pause">
+            <Icon name="mdi:play" size={15} />
+          </button>
+          <button type="button" class="old-btn icon-btn" id="next-btn" aria-label="Next track">
+            <Icon name="mdi:skip-next" size={14} />
+          </button>
+        </div>
+
+        <div class="volume-wrap">
+          <Icon name="mdi:volume-low" size={13} class="vol-icon" />
+          <input
+            type="range"
+            id="volume-slider"
+            min="0"
+            max="100"
+            value="5"
+            class="vol-slider"
+            aria-label="Volume"
+          />
+          <span class="vol-pct" id="vol-pct">5%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minimal Footer -->
+    <footer class="card-foot" data-reveal>
+      <span>madrid <strong id="spain-time">--:--</strong></span>
+      <span aria-hidden="true">·</span>
+      <span>visitors <strong id="visitor-count">-</strong></span>
+    </footer>
+  </div>
+</article>
+
+<style>
+  .profile-card {
+    width: 100%;
+    max-width: 420px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid var(--border-outer);
+    border-radius: 2px;
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+
+  .card-bar {
+    height: 28px;
+    padding: 0 10px;
+    background: linear-gradient(90deg, #0b33b5 0%, #2a5be0 100%);
+    border-bottom: 1px solid #082485;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #ffffff;
+    user-select: none;
+  }
+
+  .card-bar-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 500;
+  }
+
+  .card-bar-right {
+    font-size: 10px;
+    opacity: 0.92;
+  }
+
+  .card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .identity {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .avatar-wrap {
+    position: relative;
+    padding: 4px;
+    flex-shrink: 0;
+  }
+
+  .avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid #9ea4b4;
+    box-shadow: 0 2px 8px rgba(11, 51, 181, 0.12);
+    display: block;
+  }
+
+  .corner {
+    position: absolute;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    line-height: 1;
+    color: var(--ink-subtle);
+    user-select: none;
+  }
+  .corner.tl { top: 0; left: 0; }
+  .corner.tr { top: 0; right: 0; }
+  .corner.bl { bottom: 0; left: 0; }
+  .corner.br { bottom: 0; right: 0; }
+
+  .identity-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .name-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  h1 {
+    font-family: var(--font-mono);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink-primary);
+    line-height: 1.15;
+  }
+
+  .star {
+    font-size: 15px;
+    color: var(--accent-blue);
+    line-height: 1;
+  }
+
+  .bio {
+    margin-top: 4px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-secondary);
+    line-height: 1.45;
+  }
+
+  .presence-line {
+    margin-top: 4px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .links-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .links-row .old-btn {
+    width: 100%;
+    min-height: 32px;
+  }
+
+  .ascii-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--ink-muted);
+    user-select: none;
+  }
+
+  .ascii-divider::before,
+  .ascii-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #d4d7e4, transparent);
+  }
+
+  /* Inline Compact Music Player */
+  .music-box {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .lcd {
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .lcd-top {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+  }
+
+  .disc {
+    color: var(--accent-blue);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .track-name {
+    flex: 1;
+    min-width: 0;
+    color: var(--ink-primary);
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .eq {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.1;
+    letter-spacing: 0.1em;
+    color: var(--accent-blue);
+    opacity: 0.78;
+    text-align: center;
+    user-select: none;
+    height: 13px;
+    overflow: hidden;
+  }
+
+  .progress-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .time {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    color: var(--ink-muted);
+    min-width: 28px;
+    text-align: center;
+    user-select: none;
+  }
+
+  .progress-bar {
+    flex: 1;
+    height: 7px;
+    background: #eceef4;
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #0b33b5 0%, #3a6be8 100%);
+    transition: width 0.25s linear;
+  }
+
+  .controls-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .transport {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .icon-btn {
+    width: 30px;
+    height: 26px;
+    padding: 0;
+  }
+
+  .play-btn {
+    width: 36px;
+    height: 28px;
+    padding: 0;
+  }
+
+  .volume-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+    color: var(--ink-muted);
+  }
+
+  .vol-icon {
+    flex-shrink: 0;
+  }
+
+  .vol-slider {
+    flex: 1;
+    min-width: 48px;
+    height: 4px;
+    appearance: none;
+    -webkit-appearance: none;
+    background: #d8dce8;
+    border: 1px solid #c2c6d4;
+    border-radius: 1px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .vol-slider::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 10px;
+    height: 14px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #ffffff 0%, #dee1eb 100%);
+    border: 1px solid #6e7485;
+    cursor: pointer;
+  }
+
+  .vol-slider::-moz-range-thumb {
+    width: 10px;
+    height: 14px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #ffffff 0%, #dee1eb 100%);
+    border: 1px solid #6e7485;
+    cursor: pointer;
+  }
+
+  .vol-pct {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    color: var(--ink-muted);
+    min-width: 24px;
+    text-align: right;
+  }
+
+  .card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-hairline);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-muted);
+  }
+
+  .card-foot strong {
+    color: var(--ink-primary);
+    font-weight: 500;
+  }
+
+  @media (max-width: 440px) {
+    .card-body {
+      padding: 16px;
+      gap: 13px;
+    }
+
+    .avatar {
+      width: 60px;
+      height: 60px;
+    }
+
+    h1 {
+      font-size: 18px;
+    }
+  }
+</style>
+
+<script>
+  // --- ASCII Spinner & Wave Divider ---
+  const spinnerEl = document.getElementById('ascii-spinner');
+  const waveEl = document.getElementById('ascii-wave');
+  const FRAMES = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
+  const WAVES = ['·', ':', '-', '~', '='];
+  let fIdx = 0;
+  let wTick = 0;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!reducedMotion) {
+    setInterval(() => {
+      fIdx = (fIdx + 1) % FRAMES.length;
+      if (spinnerEl) spinnerEl.textContent = FRAMES[fIdx];
+
+      if (waveEl) {
+        wTick += 0.3;
+        const left: string[] = [];
+        for (let i = 0; i < 4; i++) {
+          const s = Math.sin(wTick - i * 0.75) * 0.5 + 0.5;
+          left.push(WAVES[Math.min(WAVES.length - 1, Math.floor(s * WAVES.length))]);
+        }
+        const right = [...left].reverse();
+        waveEl.textContent = `${left.join(' ')} ☆ ${right.join(' ')}`;
+      }
+    }, 130);
+  }
+
+  // --- Copy Discord ID ---
+  const copyBtn = document.getElementById('copy-discord-btn');
+  const copyLabel = document.getElementById('copy-discord-label');
+  let copyTimer: ReturnType<typeof setTimeout> | null = null;
+
+  copyBtn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('1339294952202571938');
+      if (copyLabel) copyLabel.textContent = 'copied';
+    } catch {
+      if (copyLabel) copyLabel.textContent = '1339294952202571938';
+    }
+    if (copyTimer) clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => {
+      if (copyLabel) copyLabel.textContent = 'discord';
+    }, 1500);
+  });
+
+  // --- Subtle Live Discord Status (Lanyard) ---
+  const DISCORD_ID = '1339294952202571938';
+  const badgeEl = document.getElementById('discord-badge');
+  const activityEl = document.getElementById('discord-activity');
+  const STATUS_GLYPH: Record<string, string> = {
+    online: '[●] online',
+    idle: '[◐] idle',
+    dnd: '[⊖] dnd',
+    offline: '[○] offline',
+  };
+
+  async function syncDiscord() {
+    try {
+      const res = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_ID}`);
+      const json = await res.json();
+      if (!json?.success || !json.data) return;
+      const status = (json.data.discord_status as string) || 'offline';
+      if (badgeEl) badgeEl.textContent = STATUS_GLYPH[status] || STATUS_GLYPH.offline;
+
+      const activities = Array.isArray(json.data.activities) ? json.data.activities : [];
+      const custom = activities.find((a: any) => a.type === 4 && a.state);
+      const playing = activities.find((a: any) => a.type !== 4 && a.name);
+      const line = custom?.state || playing?.name || '';
+      if (activityEl) {
+        if (line) {
+          activityEl.textContent = `» ${line}`;
+          activityEl.hidden = false;
+        } else {
+          activityEl.hidden = true;
+        }
+      }
+    } catch {}
+  }
+  syncDiscord();
+  setInterval(syncDiscord, 45000);
+
+  // --- Live Madrid Clock & Visitors ---
+  function updateClock() {
+    const el = document.getElementById('spain-time');
+    if (el) {
+      el.textContent = new Date().toLocaleTimeString('es-ES', {
+        timeZone: 'Europe/Madrid',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+    }
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  async function trackVisitor() {
+    try {
+      const res = await fetch('https://api.scryptica.cc/visitors', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+      });
+      const data = await res.json();
+      const el = document.getElementById('visitor-count');
+      if (el && typeof data.count === 'number') el.textContent = data.count.toLocaleString();
+    } catch {}
+  }
+  trackVisitor();
+
+  // --- Inline ASCII Music Player (Web Audio GainNode + AnalyserNode) ---
+  const musicBox = document.querySelector('.music-box') as HTMLElement | null;
+  const playBtn = document.getElementById('play-btn');
+  const prevBtn = document.getElementById('prev-btn');
+  const nextBtn = document.getElementById('next-btn');
+  const volumeSlider = document.getElementById('volume-slider') as HTMLInputElement | null;
+  const volPct = document.getElementById('vol-pct');
+  const nowPlaying = document.getElementById('now-playing');
+  const asciiDisc = document.getElementById('ascii-disc');
+  const asciiEq = document.getElementById('ascii-eq');
+  const progressBar = document.getElementById('progress-bar');
+  const progressFill = document.getElementById('progress-fill');
+  const currentTimeEl = document.getElementById('current-time');
+  const durationEl = document.getElementById('duration');
+
+  const audio = new Audio();
+  audio.crossOrigin = 'anonymous';
+
+  let currentIndex = 0;
+  let isPlaying = false;
+  let targetVolume = 0.05;
+  let fadeTimer: ReturnType<typeof setInterval> | null = null;
+
+  let audioCtx: AudioContext | null = null;
+  let gainNode: GainNode | null = null;
+  let analyser: AnalyserNode | null = null;
+  let freqData: Uint8Array<ArrayBuffer> | null = null;
+
+  function ensureAudioContext() {
+    if (!audioCtx) {
+      audioCtx = new AudioContext();
+      const source = audioCtx.createMediaElementSource(audio);
+      gainNode = audioCtx.createGain();
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 64;
+      analyser.smoothingTimeConstant = 0.78;
+      freqData = new Uint8Array(analyser.frequencyBinCount);
+      source.connect(analyser);
+      analyser.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+      gainNode.gain.value = targetVolume;
+      audio.volume = 1;
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  }
+
+  const setVolume = (v: number) => {
+    if (gainNode) gainNode.gain.value = v;
+    else audio.volume = v;
+  };
+  const getVolume = () => (gainNode ? gainNode.gain.value : audio.volume);
+
+  const allTracks: string[] = JSON.parse(musicBox?.dataset.tracks || '[]');
+  for (let i = allTracks.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [allTracks[i], allTracks[j]] = [allTracks[j], allTracks[i]];
+  }
+
+  function displayName(src: string): string {
+    const name = decodeURIComponent(src.split('/').pop() || 'Unknown');
+    return name.replace(/\.[^.]+$/, '').replace(/_/g, ' ');
+  }
+
+  function formatTime(sec: number): string {
+    if (!Number.isFinite(sec)) return '0:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${s.toString().padStart(2, '0')}`;
+  }
+
+  const PAUSE_SVG = '<svg width="15" height="15" viewBox="0 0 24 24"><path fill="currentColor" d="M14,19H18V5H14M6,19H10V5H6V19Z"/></svg>';
+  const PLAY_SVG = '<svg width="15" height="15" viewBox="0 0 24 24"><path fill="currentColor" d="M8,5.14V19.14L19,12.14L8,5.14Z"/></svg>';
+
+  function setPlaying(playing: boolean) {
+    isPlaying = playing;
+    if (playBtn) playBtn.innerHTML = playing ? PAUSE_SVG : PLAY_SVG;
+  }
+
+  function loadTrack(idx: number) {
+    if (allTracks.length === 0) return;
+    currentIndex = idx;
+    audio.src = allTracks[currentIndex];
+    if (nowPlaying) nowPlaying.textContent = displayName(allTracks[currentIndex]);
+    if (progressFill) progressFill.style.width = '0%';
+    if (currentTimeEl) currentTimeEl.textContent = '0:00';
+    if (durationEl) durationEl.textContent = '0:00';
+  }
+
+  function play() {
+    ensureAudioContext();
+    const p = audio.play();
+    if (p !== undefined) p.then(() => setPlaying(true)).catch(() => setPlaying(false));
+    else setPlaying(true);
+  }
+
+  function pause() {
+    audio.pause();
+    setPlaying(false);
+  }
+
+  function fadeOut(cb: () => void) {
+    if (fadeTimer) clearInterval(fadeTimer);
+    if (getVolume() <= 0) { cb(); return; }
+    const start = getVolume();
+    let step = 0;
+    fadeTimer = setInterval(() => {
+      step++;
+      if (step >= 16) {
+        setVolume(0);
+        clearInterval(fadeTimer!);
+        fadeTimer = null;
+        cb();
+      } else {
+        setVolume(start * (1 - step / 16));
+      }
+    }, 22);
+  }
+
+  function fadeIn() {
+    if (fadeTimer) clearInterval(fadeTimer);
+    setVolume(0);
+    let step = 0;
+    fadeTimer = setInterval(() => {
+      step++;
+      if (step >= 16) {
+        setVolume(targetVolume);
+        clearInterval(fadeTimer!);
+        fadeTimer = null;
+      } else {
+        setVolume(targetVolume * (step / 16));
+      }
+    }, 22);
+  }
+
+  function transition(idx: number) {
+    if (!isPlaying) { loadTrack(idx); return; }
+    fadeOut(() => {
+      loadTrack(idx);
+      const p = audio.play();
+      if (p !== undefined) {
+        p.then(() => { setPlaying(true); fadeIn(); }).catch(() => setPlaying(false));
+      } else {
+        setPlaying(true);
+        fadeIn();
+      }
+    });
+  }
+
+  const nextTrack = () => allTracks.length && transition((currentIndex + 1) % allTracks.length);
+  const prevTrack = () => allTracks.length && transition((currentIndex - 1 + allTracks.length) % allTracks.length);
+
+  if (allTracks.length === 0) {
+    if (nowPlaying) nowPlaying.textContent = 'No tracks';
+  } else {
+    loadTrack(0);
+    document.addEventListener('profile:enter', () => play(), { once: true });
+  }
+
+  playBtn?.addEventListener('click', () => (isPlaying ? pause() : play()));
+  prevBtn?.addEventListener('click', prevTrack);
+  nextBtn?.addEventListener('click', nextTrack);
+
+  volumeSlider?.addEventListener('input', () => {
+    const pct = parseInt(volumeSlider.value, 10);
+    targetVolume = pct / 100;
+    setVolume(targetVolume);
+    if (volPct) volPct.textContent = `${pct}%`;
+  });
+
+  audio.addEventListener('timeupdate', () => {
+    if (audio.duration) {
+      if (progressFill) progressFill.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
+      if (currentTimeEl) currentTimeEl.textContent = formatTime(audio.currentTime);
+    }
+  });
+  audio.addEventListener('loadedmetadata', () => {
+    if (durationEl) durationEl.textContent = formatTime(audio.duration);
+  });
+  audio.addEventListener('ended', nextTrack);
+
+  progressBar?.addEventListener('click', (e) => {
+    if (!audio.duration) return;
+    const rect = progressBar.getBoundingClientRect();
+    audio.currentTime = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)) * audio.duration;
+  });
+
+  // Live ASCII Disc & Spectrum Equalizer
+  const DISC_FRAMES = ['[◐]', '[◓]', '[◑]', '[◒]'];
+  const EQ_BARS = ['·', '▁', '▂', '▃', '▄', '▅', '▆', '▇', '█'];
+  const BAR_COUNT = 22;
+  let discIdx = 0;
+  let lastDisc = 0;
+
+  function tickEq(now: number) {
+    if (isPlaying) {
+      if (now - lastDisc > 160) {
+        discIdx = (discIdx + 1) % DISC_FRAMES.length;
+        if (asciiDisc) asciiDisc.textContent = DISC_FRAMES[discIdx];
+        lastDisc = now;
+      }
+      if (asciiEq) {
+        let out = '';
+        if (analyser && freqData) {
+          analyser.getByteFrequencyData(freqData);
+          for (let i = 0; i < BAR_COUNT; i++) {
+            const bin = Math.min(freqData.length - 1, Math.floor((i / BAR_COUNT) * (freqData.length * 0.78)));
+            out += EQ_BARS[Math.min(EQ_BARS.length - 1, Math.floor((freqData[bin] / 255) * EQ_BARS.length))];
+          }
+        }
+        asciiEq.textContent = out || '······················';
+      }
+    } else {
+      if (asciiDisc) asciiDisc.textContent = '[○]';
+      if (asciiEq) {
+        let out = '';
+        for (let i = 0; i < BAR_COUNT; i++) {
+          out += Math.sin(now * 0.0022 + i * 0.45) > 0.62 ? '▁' : '·';
+        }
+        asciiEq.textContent = out;
+      }
+    }
+    requestAnimationFrame(tickEq);
+  }
+
+  if (!reducedMotion) requestAnimationFrame(tickEq);
+</script>

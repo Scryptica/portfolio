@@ -1,67 +1,40 @@
 /* ==========================================================================
-   SCRYPTICA.CC - Minimalist Old-Web / Classic Windows & IE Cobalt Style
+   SCRYPTICA.CC / Minimalist Old-Web & ASCII Profile
    ========================================================================== */
 
 :root {
-  /* Classic White / Silver / IE Cobalt Palette */
   --bg-canvas: #fbfbfd;
   --bg-surface: #ffffff;
-  --bg-surface-soft: #f3f4f7;
-  --bg-inset: #f4f5f8;
-  --bg-inset-deep: #eaecf2;
+  --bg-inset: #f4f5f9;
 
-  /* Accent (Internet Explorer Cobalt Blue matching avatar) */
+  /* Classic IE Cobalt Blue matching avatar */
   --accent-blue: #0b33b5;
   --accent-blue-mid: #1e4ed8;
   --accent-blue-soft: #3a6be8;
-  --accent-blue-tint: rgba(11, 51, 181, 0.08);
 
-  /* Ink & Typography */
+  /* Ink */
   --ink-primary: #14161c;
-  --ink-secondary: #454852;
-  --ink-muted: #727684;
-  --ink-subtle: #9a9fab;
+  --ink-secondary: #484c58;
+  --ink-muted: #767b8a;
+  --ink-subtle: #9ea3b0;
 
-  /* Classic Old-Web Borders */
-  --border-outer-active: #6f7585;
-  --border-outer-inactive: #b4b8c4;
-  --border-inner: #d6d9e2;
-  --border-hairline: #e4e6ee;
-
-  /* Classic Titlebars */
-  --xp-title-active-bg: linear-gradient(90deg, #0b33b5 0%, #2a5be0 100%);
-  --xp-title-inactive-bg: linear-gradient(90deg, #c6cad4 0%, #dcdfe8 100%);
+  /* Borders & Old-Web Shadows */
+  --border-outer: #7c8294;
+  --border-soft: #d6d9e4;
+  --border-hairline: #e8eaf2;
+  --shadow-card:
+    4px 4px 0 rgba(11, 51, 181, 0.08),
+    0 12px 30px rgba(0, 0, 0, 0.05);
 
   /* Classic Silver Buttons */
-  --xp-btn-bg: linear-gradient(180deg, #ffffff 0%, #f1f2f5 52%, #e4e6ec 100%);
-  --xp-btn-hover-bg: linear-gradient(180deg, #ffffff 0%, #f7f8fb 52%, #eceef4 100%);
-  --xp-btn-active-bg: linear-gradient(180deg, #dcdfe8 0%, #e8eaf0 100%);
-
-  /* Classic Taskbar */
-  --xp-taskbar-bg: linear-gradient(
-    180deg,
-    rgba(248, 249, 252, 0.96) 0%,
-    rgba(234, 236, 242, 0.98) 100%
-  );
-
-  /* Crisp Old-School Flat/Bevel Shadow */
-  --shadow-window-active:
-    3px 3px 0 rgba(11, 51, 181, 0.09),
-    0 10px 26px rgba(0, 0, 0, 0.06);
-  --shadow-window-inactive:
-    2px 2px 0 rgba(0, 0, 0, 0.05),
-    0 4px 12px rgba(0, 0, 0, 0.03);
+  --btn-bg: linear-gradient(180deg, #ffffff 0%, #f2f3f7 52%, #e6e8f0 100%);
+  --btn-hover: linear-gradient(180deg, #ffffff 0%, #f8f9fc 52%, #edf0f7 100%);
+  --btn-active: linear-gradient(180deg, #dee1eb 0%, #eaecf3 100%);
 
   /* Typography */
   --font-sans: 'Inter', Tahoma, 'Segoe UI', -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
-
-  /* Geometry */
-  --taskbar-height: 36px;
-  --mobile-dock-height: 48px;
-  --radius-xp: 2px;
-  --radius-btn: 2px;
-  --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 *,
@@ -74,8 +47,7 @@
 
 html,
 body {
-  width: 100%;
-  height: 100%;
+  min-height: 100%;
   background-color: var(--bg-canvas);
   color: var(--ink-primary);
   font-family: var(--font-sans);
@@ -87,20 +59,12 @@ body {
 }
 
 body {
-  overflow: hidden;
   position: relative;
-  background-image: radial-gradient(rgba(11, 51, 181, 0.06) 1px, transparent 1px);
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-image: radial-gradient(rgba(11, 51, 181, 0.055) 1px, transparent 1px);
   background-size: 22px 22px;
-}
-
-@media (max-width: 959px) {
-  body {
-    height: auto;
-    min-height: 100vh;
-    min-height: 100dvh;
-    overflow-y: auto;
-    overflow-x: hidden;
-  }
+  overflow-x: hidden;
 }
 
 ::selection {
@@ -108,88 +72,72 @@ body {
   color: #ffffff;
 }
 
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-::-webkit-scrollbar-track {
-  background: #f0f1f5;
-  border-left: 1px solid #dcdfe8;
-}
-::-webkit-scrollbar-thumb {
-  background: #d4d7e0;
-  border: 1px solid #aeb3c2;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #c2c6d4;
-}
-
-/* Classic Bevel Button */
-.xp-btn {
+/* Classic Old-Web Button */
+.old-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 5px 11px;
+  padding: 6px 12px;
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 500;
   color: var(--ink-primary);
-  background: var(--xp-btn-bg);
-  border: 1px solid #9fa4b2;
-  border-radius: var(--radius-btn);
+  background: var(--btn-bg);
+  border: 1px solid #a2a7b5;
+  border-radius: 2px;
   box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.95);
   text-decoration: none;
   cursor: pointer;
   user-select: none;
   transition:
-    border-color 0.16s var(--ease-fluid),
-    background 0.16s var(--ease-fluid),
-    transform 0.1s var(--ease-fluid);
+    border-color 0.16s var(--ease),
+    color 0.16s var(--ease),
+    background 0.16s var(--ease),
+    transform 0.1s var(--ease);
 }
 
-.xp-btn:hover {
-  background: var(--xp-btn-hover-bg);
+.old-btn:hover {
+  background: var(--btn-hover);
   border-color: var(--accent-blue);
   color: var(--accent-blue);
 }
 
-.xp-btn:active {
-  background: var(--xp-btn-active-bg);
+.old-btn:active {
+  background: var(--btn-active);
   transform: translateY(1px);
 }
 
-.xp-btn:focus-visible {
+.old-btn:focus-visible {
   outline: 1px dotted var(--accent-blue);
   outline-offset: -3px;
 }
 
-.xp-btn-dark {
+.old-btn-primary {
   color: #ffffff;
   background: linear-gradient(180deg, #2150dc 0%, #0b33b5 100%);
-  border-color: #082585;
+  border-color: #082485;
   box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.25);
 }
 
-.xp-btn-dark:hover {
+.old-btn-primary:hover {
   background: linear-gradient(180deg, #2b5ce8 0%, #103cc9 100%);
   border-color: #061c66;
   color: #ffffff;
 }
 
-.xp-btn-dark:active {
+.old-btn-primary:active {
   background: #0b33b5;
-  transform: translateY(1px);
 }
 
-/* Classic Recessed Inset Box */
-.xp-inset {
+/* Recessed Old-Web Panel */
+.old-inset {
   background: var(--bg-inset);
-  border: 1px solid #c2c6d2;
+  border: 1px solid #c6cad6;
   box-shadow:
-    inset 1px 1px 2px rgba(0, 0, 0, 0.05),
+    inset 1px 1px 2px rgba(0, 0, 0, 0.045),
     1px 1px 0 rgba(255, 255, 255, 0.9);
-  border-radius: 1px;
+  border-radius: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

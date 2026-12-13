@@ -3,35 +3,18 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
 ---
 
 <div id="intro" role="button" tabindex="0" aria-label="Click to enter">
-  <div class="intro-dialog" id="intro-dialog">
-    <div class="intro-titlebar">
-      <div class="intro-title-left">
-        <span class="intro-title-glyph" aria-hidden="true">☆</span>
-        <span class="intro-title-text">scryptica.cc</span>
-      </div>
-      <div class="intro-controls" aria-hidden="true">
-        <span class="intro-ctrl">
-          <svg width="8" height="8" viewBox="0 0 8 8"><path d="M1 6h6" stroke="currentColor" stroke-width="1.2"/></svg>
-        </span>
-        <span class="intro-ctrl">
-          <svg width="8" height="8" viewBox="0 0 8 8"><path d="M1.5 1.5l5 5M6.5 1.5l-5 5" stroke="currentColor" stroke-width="1.2"/></svg>
-        </span>
-      </div>
-    </div>
+  <div class="intro-box" id="intro-box">
+    <img src={GITHUB_AVATAR} alt="Scryptica" width="56" height="56" class="intro-avatar" />
 
-    <div class="intro-body">
-      <img src={GITHUB_AVATAR} alt="Scryptica" width="58" height="58" class="intro-avatar" />
-
-      <pre class="intro-ascii" id="intro-ascii" aria-label="SCRYPTICA">{` ___  ___ _ __ _   _ _ __ | |_(_) ___ __ _
+    <pre class="intro-ascii" id="intro-ascii" aria-label="scryptica">{` ___  ___ _ __ _   _ _ __ | |_(_) ___ __ _
 / __|/ __| '__| | | | '_ \\| __| |/ __/ _\` |
 \\__ \\ (__| |  | |_| | |_) | |_| | (_| (_| |
 |___/\\___|_|   \\__, | .__/ \\__|_|\\___\\__,_|
                |___/|_|                .cc`}</pre>
 
-      <button type="button" class="xp-btn xp-btn-dark intro-enter-btn" id="intro-enter-btn">
-        <span>enter</span>
-      </button>
-    </div>
+    <button type="button" class="old-btn old-btn-primary intro-enter" id="intro-enter">
+      enter
+    </button>
   </div>
 </div>
 
@@ -39,8 +22,8 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
   #intro {
     position: fixed;
     inset: 0;
-    z-index: 200;
-    background: rgba(251, 251, 253, 0.72);
+    z-index: 50;
+    background: rgba(251, 251, 253, 0.78);
     backdrop-filter: blur(2px);
     -webkit-backdrop-filter: blur(2px);
     display: flex;
@@ -51,85 +34,35 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
     outline: none;
   }
 
-  .intro-dialog {
+  .intro-box {
     width: 100%;
-    max-width: 390px;
-    background: #ffffff;
-    border: 1px solid var(--border-outer-active);
-    border-radius: var(--radius-xp);
-    box-shadow: var(--shadow-window-active);
-    overflow: hidden;
-  }
-
-  .intro-titlebar {
-    height: 28px;
-    padding: 0 7px 0 10px;
-    background: var(--xp-title-active-bg);
-    border-bottom: 1px solid #082485;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    user-select: none;
-  }
-
-  .intro-title-left {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    color: #ffffff;
-  }
-
-  .intro-title-glyph {
-    font-size: 11px;
-  }
-
-  .intro-title-text {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 500;
-    color: #ffffff;
-  }
-
-  .intro-controls {
-    display: flex;
-    gap: 3px;
-  }
-
-  .intro-ctrl {
-    width: 18px;
-    height: 17px;
+    max-width: 376px;
+    padding: 26px 22px 24px;
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid var(--border-outer);
     border-radius: 2px;
-    background: var(--xp-btn-bg);
-    border: 1px solid #9fa4b2;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--ink-secondary);
-  }
-
-  .intro-body {
-    padding: 24px 20px 22px;
+    box-shadow: var(--shadow-card);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 14px;
+    gap: 16px;
     text-align: center;
   }
 
   .intro-avatar {
-    width: 58px;
-    height: 58px;
+    width: 56px;
+    height: 56px;
     border-radius: 50%;
     object-fit: cover;
-    border: 1px solid #9fa4b2;
+    border: 1px solid #9ea4b4;
     box-shadow: 0 2px 8px rgba(11, 51, 181, 0.12);
   }
 
   .intro-ascii {
     font-family: var(--font-mono);
-    font-size: clamp(6.8px, 2.1vw, 9px);
+    font-size: clamp(6.6px, 2.05vw, 8.8px);
     font-weight: 500;
-    line-height: 1.2;
+    line-height: 1.22;
     color: var(--ink-primary);
     text-align: left;
     user-select: none;
@@ -137,8 +70,8 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
     overflow: hidden;
   }
 
-  .intro-enter-btn {
-    padding: 6px 22px;
+  .intro-enter {
+    padding: 6px 24px;
     font-size: 11px;
   }
 </style>
@@ -147,7 +80,7 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
   import { gsap } from 'gsap';
 
   const intro = document.getElementById('intro') as HTMLElement | null;
-  const dialog = document.getElementById('intro-dialog') as HTMLElement | null;
+  const box = document.getElementById('intro-box') as HTMLElement | null;
   const asciiEl = document.getElementById('intro-ascii') as HTMLElement | null;
   let dismissed = false;
 
@@ -157,7 +90,7 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
     if (!reduced) {
       const glyphs = ' .:-=+*';
       const start = performance.now();
-      const duration = 620;
+      const duration = 580;
       const animateAscii = (now: number) => {
         const p = Math.min(1, (now - start) / duration);
         const eased = 1 - Math.pow(1 - p, 3);
@@ -193,10 +126,10 @@ const GITHUB_AVATAR = 'https://avatars.githubusercontent.com/u/198969065?v=4';
       },
     });
 
-    if (dialog) {
-      tl.to(dialog, { y: -14, scale: 0.97, opacity: 0, duration: 0.3, ease: 'power3.in' }, 0);
+    if (box) {
+      tl.to(box, { y: -12, scale: 0.97, opacity: 0, duration: 0.28, ease: 'power3.in' }, 0);
     }
-    tl.to(intro, { autoAlpha: 0, duration: 0.36, ease: 'power2.inOut' }, 0.05);
+    tl.to(intro, { autoAlpha: 0, duration: 0.34, ease: 'power2.inOut' }, 0.04);
 
     document.dispatchEvent(new Event('profile:enter'));
   }
